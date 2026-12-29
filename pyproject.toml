@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audyt-stron-public"
+dynamic = ["version"]
+description = "Desktopowa aplikacja do audytu stron internetowych (Python + PySide6)."
+readme = "README.md"
+requires-python = ">=3.10"
+# Zakresy wersji. Dokładne, przetestowane wersje są przypięte w requirements*.txt.
+dependencies = [
+    "PySide6>=6.8,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pyrefly>=1.3,<2",
+    "ruff>=0.6",
+]
+# Opcjonalne renderowanie stron zależnych od JavaScript (BrowserFetcher). Po instalacji:
+# python -m playwright install chromium
+browser = [
+    "playwright>=1.40",
+]
+
+[project.gui-scripts]
+audyt-stron-public = "audyt_stron.app:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "audyt_stron.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"audyt_stron" = ["resources/vendor/axe-core/*", "resources/report/*"]
+"audyt_stron.resources.icons" = ["*.png", "*.ico", "*.md", "*.txt"]
+"audyt_stron.resources.icons.ui" = ["*.svg"]
+"audyt_stron.resources.icons.qss" = ["*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = [
+    "allow_blocked_network: test celowo próbuje użyć sieci, a blokada ma to uniemożliwić",
+]
+
+[tool.pyrefly]
+# Interpreter z zainstalowanymi zależnościami podaje się przy uruchomieniu (zob. docs/testing.md):
+#   pyrefly check --python-interpreter-path .venv/Scripts/python.exe
+# Stała ścieżka do .venv w tym pliku powodowała w świeżym checkoucie setki fałszywych błędów
+# "brakujący import".
+# Katalog główny projektu – testy importują moduł pomocniczy ``tests.web``.
+search-path = ["src", "."]
+# Pakiety potrzebne tylko do budowy wydania (requirements-build.txt) i do ręcznego skryptu ikon
+# (Pillow, patrz scripts/build_icons.py) nie są instalowane w zwykłym środowisku ani w CI.
+replace-imports-with-any = ["PIL.*", "PyInstaller.*", "pefile"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+# Katalogi tymczasowe testów (część bywa niedostępna – blokowały `ruff format --check .`)
+# oraz nieaktualne wyjście buildu (build/lib to kopia źródeł z wersji 0.9.0).
+extend-exclude = [".tmp", ".test-tmp-*", ".pytest-tmp-*", "artifacts", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

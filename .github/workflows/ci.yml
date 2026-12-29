@@ -1,0 +1,161 @@
+# Continuous integration for Audytowanie Stron (Windows desktop application).
+#
+# STATUS: this workflow was written and its individual steps were exercised locally. It has NOT
+# been run on GitHub-hosted runners yet. Check the first run on GitHub before relying on it.
+#
+# The workflow needs no private keys: no AI provider key, no PageSpeed key and no repository
+# secret. The only credential involved is the automatic, read-only GITHUB_TOKEN. The test suite
+# blocks outbound network traffic (only loopback is allowed) and uses synthetic data, so it never
+# calls Gemini, DeepSeek, PageSpeed or any real website.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly dependency audit: new advisories appear without any change in the repository.
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  AUDYT_STRON_PUBLIC_AI_SMOKE: "0"
+  AUDYT_STRON_PUBLIC_PAGESPEED_KEY: ""
+
+jobs:
+  quality:
+    name: Code quality (Ruff, Pyrefly, Bandit)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt -r requirements-ci.txt
+          python -m pip install --no-deps -e .
+      - name: Ruff lint
+        run: python -m ruff check src tests scripts
+      - name: Ruff format check
+        run: python -m ruff format --check src tests scripts
+      - name: Pyrefly type check
+        run: python -m pyrefly check --python-interpreter-path "$(python -c 'import sys; print(sys.executable)')"
+        shell: bash
+      - name: Bandit (fail on high severity, keep the full report)
+        run: |
+          python -m bandit -r src -f json -o bandit-report.json --exit-zero
+          python -m bandit -r src -lll
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: bandit-report
+          path: bandit-report.json
+          if-no-files-found: ignore
+
+  tests:
+    name: Tests (pytest, Python 3.12, Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QPA_FONTDIR: C:/Windows/Fonts
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\tools\ms-playwright
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: tools/node/package-lock.json
+      - name: Install Python dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install --no-deps -e .
+      - name: Install Lighthouse and axe-core (pinned by package-lock.json)
+        run: npm --prefix tools/node ci
+      - name: Install Chromium for Playwright
+        run: python -m playwright install chromium
+      - name: Run the test suite
+        run: python -m pytest -p no:cacheprovider -ra --junitxml=pytest-report.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: pytest-report
+          path: pytest-report.xml
+          if-no-files-found: ignore
+
+  dependency-audit:
+    name: Dependency audit (pip-audit, npm audit)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install audit tools
+        run: python -m pip install -r requirements-ci.txt
+      - name: pip-audit (runtime, development and build requirements)
+        run: python -m pip_audit -r requirements.txt -r requirements-dev.txt -r requirements-build.txt --strict
+      - name: npm audit (Lighthouse and axe-core lockfile)
+        run: npm --prefix tools/node audit --package-lock-only --audit-level=low
+
+  secret-scan:
+    name: Secret scan (Gitleaks)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download and verify Gitleaks
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\gitleaks.zip"
+          Invoke-WebRequest "https://github.com/gitleaks/gitleaks/releases/download/v$env:GITLEAKS_VERSION/gitleaks_$($env:GITLEAKS_VERSION)_windows_x64.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:GITLEAKS_SHA256) { throw "Gitleaks archive checksum mismatch" }
+          Expand-Archive $zip -DestinationPath "$env:RUNNER_TEMP\gitleaks"
+      - name: Scan the working tree and the history (values are redacted)
+        shell: pwsh
+        run: |
+          & "$env:RUNNER_TEMP\gitleaks\gitleaks.exe" detect --source . --no-banner --redact --verbose
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

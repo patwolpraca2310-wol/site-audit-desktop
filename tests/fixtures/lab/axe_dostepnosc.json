@@ -1,0 +1,586 @@
+{
+ "version": "4.13.0",
+ "url": "https://sklep.example/dostepnosc",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Użyte atrybuty ARIA są dozwolone dla elementu z określoną rolą.",
+   "help": "Elementy mogą używać tylko dozwolonych atrybutów ARIA.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/aria-allowed-attr?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "span",
+     "html": "<span aria-checked=\"moze\">Błędna wartość ARIA</span>",
+     "summary": "Napraw wszystkie poniższe: \n Atrybut ARIA nie jest dozwolony: aria-checked=\"moze\".",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "aria-roles",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Wartości atrybutu role są poprawne.",
+   "help": "Stosowane role ARIA muszą mieć poprawne wartości.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/aria-roles?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "div[role=\"przycisk\"]",
+     "html": "<div role=\"przycisk\" aria-hiddenn=\"true\">Element z błędną rolą i atrybutem ARIA</div>",
+     "summary": "Napraw wszystkie poniższe: \n Rola musi być jedną z poprawnych ról ARIA: przycisk.",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Wszystkie atrybuty ARIA mają poprawne wartości.",
+   "help": "Atrybuty ARIA muszą mieć poprawne wartości.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/aria-valid-attr-value?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "span",
+     "html": "<span aria-checked=\"moze\">Błędna wartość ARIA</span>",
+     "summary": "Napraw wszystkie poniższe: \n Niepoprawna wartość atrybutu ARIA: aria-checked=\"moze\"",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "aria-valid-attr",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Wszystkie atrybuty aria-* mają poprawne nazwy.",
+   "help": "Atrybuty ARIA muszą mieć poprawne nazwy.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/aria-valid-attr?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "div[role=\"przycisk\"]",
+     "html": "<div role=\"przycisk\" aria-hiddenn=\"true\">Element z błędną rolą i atrybutem ARIA</div>",
+     "summary": "Napraw następujące elementy: \n Niepoprawna nazwa atrybutu ARIA: aria-hiddenn.",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "cat.name-role-value",
+    "wcag2a",
+    "wcag412",
+    "section508",
+    "section508.22.a",
+    "TTv5",
+    "TT6.a",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "ACT",
+    "RGAAv4",
+    "RGAA-11.9.1"
+   ],
+   "description": "Każdy przycisk ma odróżniającą go dostępną nazwę.",
+   "help": "Przyciski muszą mieć odróżniający je tekst nazwy.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/button-name?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "button",
+     "html": "<button></button>",
+     "summary": "Napraw następujące elementy: \n Element nie ma wewnętrznego tekstu, który jest widoczny dla czytników ekranu.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Element nie ma atrybutu title.\n Element formularza nie ma dorozumianej etykiety (nie jest owinięty w label).\n Element formularza nie ma jawnie określonej label.\n Domyślna semantyka elementu nie została nadpisana przez role=\"none\" ani role=\"presentation\".",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Kontrast między kolorami pierwszego planu i tła spełnia progi kontrastu WCAG 2 AA.",
+   "help": "Elementy muszą mieć wystarczający kontrast kolorów.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "p",
+     "html": "<p style=\"color:#b5b5b5;background:#ffffff\">Tekst o zbyt słabym kontraście</p>",
+     "summary": "Napraw następujące elementy: \n Element ma niewystarczający kontrast kolorów 2.05 (kolor pierwszego planu: #b5b5b5, kolor tła: #ffffff, rozmiar czcionki: 12.0pt (16px), waga czcionki: normal). Oczekiwany współczynnik kontrastu: 4.5:1",
+     "impact": "serious",
+     "text": "Tekst o zbyt słabym kontraście",
+     "data": {
+      "fgColor": "#b5b5b5",
+      "bgColor": "#ffffff",
+      "contrastRatio": "2.05",
+      "expectedContrastRatio": "4.5:1",
+      "fontSize": "12.0pt (16px)",
+      "fontWeight": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "frame-title",
+   "impact": "serious",
+   "tags": [
+    "cat.text-alternatives",
+    "wcag2a",
+    "wcag412",
+    "section508",
+    "section508.22.i",
+    "TTv5",
+    "TT12.d",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-2.1.1"
+   ],
+   "description": "Elementy <iframe> i <frame> mają niepusty atrybut title.",
+   "help": "Ramki muszą mieć niepusty atrybut title.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/frame-title?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "iframe",
+     "html": "<iframe src=\"/ramka\"></iframe>",
+     "summary": "Napraw następujące elementy: \n Element nie ma atrybutu title.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Domyślna semantyka elementu nie została nadpisana przez role=\"none\" ani role=\"presentation\".",
+     "impact": "serious",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "description": "Kolejność nagłówków jest semantycznie poprawna.",
+   "help": "Poziomy nagłówków powinny wzrastać tylko o jeden.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/heading-order?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "h4",
+     "html": "<h4>Przeskok z H1 do H4</h4>",
+     "summary": "Napraw następujące elementy: \n Kolejność nagłówków jest niepoprawna.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "html-has-lang",
+   "impact": "serious",
+   "tags": [
+    "cat.language",
+    "wcag2a",
+    "wcag311",
+    "TTv5",
+    "TT11.a",
+    "EN-301-549",
+    "EN-9.3.1.1",
+    "ACT",
+    "RGAAv4",
+    "RGAA-8.3.1"
+   ],
+   "description": "Każdy dokument HTML ma atrybut lang.",
+   "help": "Element <html> musi mieć atrybut lang.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "html",
+     "html": "<html>",
+     "summary": "Napraw następujące elementy: \n Element <html> nie ma atrybutu lang.",
+     "impact": "serious",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "tags": [
+    "cat.text-alternatives",
+    "wcag2a",
+    "wcag111",
+    "section508",
+    "section508.22.a",
+    "TTv5",
+    "TT7.a",
+    "TT7.b",
+    "EN-301-549",
+    "EN-9.1.1.1",
+    "ACT",
+    "RGAAv4",
+    "RGAA-1.1.1"
+   ],
+   "description": "Elementy <img> mają atrybut alt lub rolę none albo presentation.",
+   "help": "Obrazy muszą mieć tekst alternatywny.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axeAPI&lang=pl",
+   "nodeCount": 2,
+   "nodes": [
+    {
+     "target": "img[src$=\"maly.png\"]",
+     "html": "<img src=\"/img/maly.png\">",
+     "summary": "Napraw następujące elementy: \n Element nie ma atrybutu alt.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Element nie ma atrybutu title.\n Domyślna semantyka elementu nie została nadpisana przez role=\"none\" ani role=\"presentation\".",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "img[src=\"/img/maly.png?js\"]",
+     "html": "<img src=\"/img/maly.png?js\">",
+     "summary": "Napraw następujące elementy: \n Element nie ma atrybutu alt.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Element nie ma atrybutu title.\n Domyślna semantyka elementu nie została nadpisana przez role=\"none\" ani role=\"presentation\".",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "label",
+   "impact": "critical",
+   "tags": [
+    "cat.forms",
+    "wcag2a",
+    "wcag412",
+    "section508",
+    "section508.22.n",
+    "TTv5",
+    "TT5.c",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "ACT",
+    "RGAAv4",
+    "RGAA-11.1.1"
+   ],
+   "description": "Każdy element formularza ma etykietę.",
+   "help": "Element formularza musi mieć etykietę.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "input",
+     "html": "<input type=\"text\" name=\"szukaj\">",
+     "summary": "Napraw następujące elementy: \n Element formularza nie ma dorozumianej etykiety (nie jest owinięty w label).\n Element formularza nie ma jawnie określonej label.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Element nie ma atrybutu title.\n Element nie ma atrybutu placeholder.\n Domyślna semantyka elementu nie została nadpisana przez role=\"none\" ani role=\"presentation\".",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "landmark-one-main",
+   "impact": "moderate",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "description": "Dokument ma punkt orientacyjny main.",
+   "help": "Dokument może mieć tylko jeden obszar kluczowy main.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/landmark-one-main?application=axeAPI&lang=pl",
+   "nodeCount": 2,
+   "nodes": [
+    {
+     "target": "html",
+     "html": "<html>",
+     "summary": "Napraw wszystkie poniższe: \n Dokument nie ma głównego punktu orientacyjnego.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "iframe >> html",
+     "html": "<html lang=\"pl\"><head></head><body><p>Ramka</p></body></html>",
+     "summary": "Napraw wszystkie poniższe: \n Dokument nie ma głównego punktu orientacyjnego.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "link-name",
+   "impact": "serious",
+   "tags": [
+    "cat.name-role-value",
+    "wcag2a",
+    "wcag244",
+    "wcag412",
+    "section508",
+    "section508.22.a",
+    "TTv5",
+    "TT6.a",
+    "EN-301-549",
+    "EN-9.2.4.4",
+    "EN-9.4.1.2",
+    "ACT",
+    "RGAAv4",
+    "RGAA-6.2.1"
+   ],
+   "description": "Łącza mają odróżniający je tekst.",
+   "help": "Łącza muszą mieć odróżniający je tekst.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "a",
+     "html": "<a href=\"/wolna\"></a>",
+     "summary": "Napraw wszystkie poniższe: \n Element znajduje się w porządku tabulacji i nie ma dostępnego tekstu.\n\nNapraw następujące elementy: \n Element nie ma tekstu, który jest widoczny dla czytników ekranu.\n Atrybut aria-label nie istnieje lub jest pusty.\n Atrybut aria-labelledby nie istnieje albo  elementy, do których odwołuje atrybut aria-labelledby, nie istnieją lub są puste.\n Element nie ma atrybutu title.",
+     "impact": "serious",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "tags": [
+    "cat.keyboard",
+    "best-practice",
+    "RGAAv4",
+    "RGAA-9.2.1"
+   ],
+   "description": "Cała treść strony jest objęta przez punkty orientacyjne.",
+   "help": "Cała treść strony musi być zawarta w obszarach kluczowych.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/region?application=axeAPI&lang=pl",
+   "nodeCount": 11,
+   "nodes": [
+    {
+     "target": ".naglowek",
+     "html": "<div class=\"naglowek\"><h1>Sklep testowy</h1></div>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "img[src$=\"maly.png\"]",
+     "html": "<img src=\"/img/maly.png\">",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "input",
+     "html": "<input type=\"text\" name=\"szukaj\">",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "p",
+     "html": "<p style=\"color:#b5b5b5;background:#ffffff\">Tekst o zbyt słabym kontraście</p>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "div[role=\"przycisk\"]",
+     "html": "<div role=\"przycisk\" aria-hiddenn=\"true\">Element z błędną rolą i atrybutem ARIA</div>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "span",
+     "html": "<span aria-checked=\"moze\">Błędna wartość ARIA</span>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "h4",
+     "html": "<h4>Przeskok z H1 do H4</h4>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "iframe >> p",
+     "html": "<p>Ramka</p>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "table",
+     "html": "<table><tbody><tr><th>Nagłówek</th></tr><tr><td headers=\"nie-istnieje\">Komórka</td></tr></tbody></table>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "#dynamiczny",
+     "html": "<div id=\"dynamiczny\"><img src=\"/img/maly.png?js\"></div>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    },
+    {
+     "target": "video",
+     "html": "<video src=\"/film.mp4\"></video>",
+     "summary": "Napraw następujące elementy: \n Pewna część strony znajduje się poza punktami orientacyjnymi.",
+     "impact": "moderate",
+     "text": "",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "id": "td-headers-attr",
+   "impact": "serious",
+   "tags": [
+    "cat.tables",
+    "wcag2a",
+    "wcag131",
+    "section508",
+    "section508.22.g",
+    "TTv5",
+    "TT14.b",
+    "EN-301-549",
+    "EN-9.1.3.1",
+    "RGAAv4",
+    "RGAA-5.7.4"
+   ],
+   "description": "Każda komórka tabeli używająca atrybutu headers odwołuje się do innej komórki w tej tabeli.",
+   "help": "Wszystkie komórki z atrybutem headers odnoszą się tylko do innych komórek tej samej tabeli.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/td-headers-attr?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "table",
+     "html": "<table><tbody><tr><th>Nagłówek</th></tr><tr><td headers=\"nie-istnieje\">Komórka</td></tr></tbody></table>",
+     "summary": "Napraw wszystkie poniższe: \n Atrybut headers nie jest używany wyłącznie w odniesieniu do innych komórek w tabeli.",
+     "impact": "serious",
+     "text": "",
+     "data": {}
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "video-caption",
+   "impact": "critical",
+   "tags": [
+    "cat.text-alternatives",
+    "wcag2a",
+    "wcag122",
+    "section508",
+    "section508.22.a",
+    "TTv5",
+    "TT17.a",
+    "EN-301-549",
+    "EN-9.1.2.2",
+    "RGAAv4",
+    "RGAA-4.3.1"
+   ],
+   "description": "Elementy <video> mają napisy rozszerzone.",
+   "help": "Elementy <video> muszą mieć napisy rozszerzone.",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/video-caption?application=axeAPI&lang=pl",
+   "nodeCount": 1,
+   "nodes": [
+    {
+     "target": "video",
+     "html": "<video src=\"/film.mp4\"></video>",
+     "summary": "Napraw wszystkie poniższe: \n Sprawdź, czy istnieją napisy rozszerzone dla tego elementu.",
+     "impact": "critical",
+     "text": "",
+     "data": {}
+    }
+   ]
+  }
+ ],
+ "passes": 25,
+ "inapplicable": 54,
+ "features": {
+  "images": 2,
+  "links": 1,
+  "forms": 1,
+  "inputs": 1,
+  "videos": 1,
+  "audios": 0,
+  "iframes": 1,
+  "tables": 1,
+  "focusable": 3,
+  "dialogs": 0,
+  "tracks": 0
+ }
+}

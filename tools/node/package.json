@@ -1,0 +1,13 @@
+{
+  "name": "audyt-stron-node-tools",
+  "private": true,
+  "description": "Narzędzia Node.js modułów Performance i Accessibility aplikacji Audytowanie Stron (lokalny Lighthouse, axe-core).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "axe-core": "4.13.0",
+    "lighthouse": "13.5.0"
+  }
+}

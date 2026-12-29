@@ -1,0 +1,4 @@
+# Tools used only by the GitHub Actions workflow (.github/workflows/ci.yml) and by maintainers.
+# They are not needed to run, test or build the application.
+bandit==1.9.4
+pip-audit==2.10.1

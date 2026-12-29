@@ -1,0 +1,6 @@
+# Jednolite końce linii w repozytorium; skrypty .bat muszą mieć CRLF (cmd.exe źle obsługuje LF).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary

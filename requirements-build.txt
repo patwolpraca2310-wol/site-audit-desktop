@@ -1,0 +1,5 @@
+# Budowa wydania Windows (Etap 26): zaleznosci programu + Playwright + PyInstaller.
+# Uzycie: .venv\Scripts\python -m pip install -r requirements-build.txt
+-r requirements.txt
+playwright==1.63.0
+pyinstaller==6.22.3

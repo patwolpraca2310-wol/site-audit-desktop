@@ -1,0 +1,2714 @@
+{
+ "lighthouseVersion": "13.5.0",
+ "requestedUrl": "https://sklep.example/wolna",
+ "mainDocumentUrl": "https://sklep.example/wolna",
+ "finalDisplayedUrl": "https://sklep.example/wolna",
+ "finalUrl": "https://sklep.example/wolna",
+ "fetchTime": "2026-09-29T18:59:49.388Z",
+ "gatherMode": "navigation",
+ "runWarnings": [],
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+ "entities": [
+  {
+   "name": "127.0.0.1",
+   "origins": [
+    "https://sklep.example"
+   ],
+   "isFirstParty": true,
+   "isUnrecognized": true
+  },
+  {
+   "name": "localhost",
+   "origins": [
+    "https://cdn.widget.example"
+   ],
+   "isUnrecognized": true
+  }
+ ],
+ "configSettings": {
+  "formFactor": "desktop",
+  "screenEmulation": {
+   "mobile": false,
+   "width": 1350,
+   "height": 940,
+   "deviceScaleFactor": 1,
+   "disabled": false
+  },
+  "throttling": {
+   "rttMs": 40,
+   "throughputKbps": 10240,
+   "requestLatencyMs": 0,
+   "downloadThroughputKbps": 0,
+   "uploadThroughputKbps": 0,
+   "cpuSlowdownMultiplier": 1
+  },
+  "throttlingMethod": "simulate",
+  "locale": "pl"
+ },
+ "categories": {
+  "performance": {
+   "id": "performance",
+   "title": "Wydajność",
+   "score": 0.22,
+   "auditRefs": [
+    {
+     "id": "first-contentful-paint",
+     "weight": 10,
+     "group": "metrics",
+     "acronym": "FCP"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "weight": 25,
+     "group": "metrics",
+     "acronym": "LCP"
+    },
+    {
+     "id": "total-blocking-time",
+     "weight": 30,
+     "group": "metrics",
+     "acronym": "TBT"
+    },
+    {
+     "id": "cumulative-layout-shift",
+     "weight": 25,
+     "group": "metrics",
+     "acronym": "CLS"
+    },
+    {
+     "id": "speed-index",
+     "weight": 10,
+     "group": "metrics",
+     "acronym": "SI"
+    },
+    {
+     "id": "cache-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "cls-culprits-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "document-latency-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "dom-size-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "duplicated-javascript-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "font-display-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "forced-reflow-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "image-delivery-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "inp-breakdown-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "lcp-breakdown-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "lcp-discovery-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "legacy-javascript-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "modern-http-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "network-dependency-tree-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "render-blocking-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "third-parties-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "viewport-insight",
+     "weight": 0,
+     "group": "insights"
+    },
+    {
+     "id": "interactive",
+     "weight": 0,
+     "group": "hidden",
+     "acronym": "TTI"
+    },
+    {
+     "id": "max-potential-fid",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "unminified-css",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "unminified-javascript",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "unused-css-rules",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "unused-javascript",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "total-byte-weight",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "user-timings",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "bootup-time",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "mainthread-work-breakdown",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "long-tasks",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "non-composited-animations",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "unsized-images",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "bf-cache",
+     "weight": 0,
+     "group": "diagnostics"
+    },
+    {
+     "id": "network-requests",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "network-rtt",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "network-server-latency",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "main-thread-tasks",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "diagnostics",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "metrics",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "resource-summary",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "redirects",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "server-response-time",
+     "weight": 0,
+     "group": "hidden"
+    },
+    {
+     "id": "layout-shifts",
+     "weight": 0,
+     "group": "hidden"
+    }
+   ]
+  }
+ },
+ "audits": {
+  "bf-cache": {
+   "id": "bf-cache",
+   "title": "Strona nie uniemożliwiła przywrócenia pamięci podręcznej stanu strony internetowej",
+   "description": "Wiele elementów nawigacyjnych prowadzi do poprzedniej lub kolejnej strony. Pamięć podręczna stanu strony internetowej (bfcache) może przyspieszyć powrót na poprzednią stronę. [Dowiedz się więcej o pamięci podręcznej stanu strony internetowej](https://developer.chrome.com/docs/lighthouse/performance/bf-cache/)",
+   "score": 1,
+   "scoreDisplayMode": "binary",
+   "guidanceLevel": 4
+  },
+  "bootup-time": {
+   "id": "bootup-time",
+   "title": "Czas wykonania JavaScriptu",
+   "description": "Pomyśl o skróceniu czasu poświęcanego na analizowanie, kompilowanie i wykonywanie kodu JS. Może w tym pomóc dostarczanie mniejszych ładunków JS. [Jak skrócić czas wykonywania kodu JavaScript](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 906.815999999999,
+   "numericUnit": "millisecond",
+   "displayValue": "0,9 s",
+   "metricSavings": {
+    "TBT": 850
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "total",
+      "granularity": 1,
+      "valueType": "ms",
+      "label": "Łączny czas pracy procesora"
+     },
+     {
+      "key": "scripting",
+      "granularity": 1,
+      "valueType": "ms",
+      "label": "Ocena skryptu"
+     },
+     {
+      "key": "scriptParseCompile",
+      "granularity": 1,
+      "valueType": "ms",
+      "label": "Analiza skryptów"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "total": 909.098999999999,
+      "scripting": 898.0829999999991,
+      "scriptParseCompile": 7.876
+     },
+     {
+      "url": "Unattributable",
+      "total": 59.76799999999975,
+      "scripting": 0.857,
+      "scriptParseCompile": 0
+     }
+    ],
+    "summary": {
+     "wastedMs": 906.815999999999
+    },
+    "sortedBy": [
+     "total"
+    ]
+   },
+   "guidanceLevel": 1
+  },
+  "cache-insight": {
+   "id": "cache-insight",
+   "title": "Używaj efektywnego czasu przechowywania w pamięci podręcznej",
+   "description": "Długi czas przechowywania w pamięci podręcznej może przyspieszyć ponowne otwarcie strony. [Więcej informacji o zapisywaniu w pamięci podręcznej](https://developer.chrome.com/docs/performance/insights/cache)",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Szacunkowe zmniejszenie rozmiaru: 7567 KiB",
+   "metricSavings": {
+    "FCP": 950,
+    "LCP": 5550
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "Żądanie"
+     },
+     {
+      "key": "cacheLifetimeMs",
+      "valueType": "ms",
+      "label": "Czas przechowywania danych w pamięci podręcznej",
+      "displayUnit": "duration"
+     },
+     {
+      "key": "totalBytes",
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych",
+      "displayUnit": "kb",
+      "granularity": 1
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/img/hero.png",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 3989382,
+      "wastedBytes": 3989382
+     },
+     {
+      "url": "https://sklep.example/img/dol2.png",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 1266810,
+      "wastedBytes": 1266810
+     },
+     {
+      "url": "https://sklep.example/img/dol1.png",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 1266754,
+      "wastedBytes": 1266754
+     },
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 653120,
+      "wastedBytes": 653120
+     },
+     {
+      "url": "https://sklep.example/static/duzy.css",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 381683,
+      "wastedBytes": 381683
+     },
+     {
+      "url": "https://cdn.widget.example/widget.js",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 40187,
+      "wastedBytes": 40187
+     },
+     {
+      "url": "https://sklep.example/fonts/f0.woff2",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 30142,
+      "wastedBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f1.woff2",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 30142,
+      "wastedBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f2.woff2",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 30142,
+      "wastedBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f3.woff2",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 30142,
+      "wastedBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f4.woff2",
+      "cacheLifetimeMs": 0,
+      "totalBytes": 30142,
+      "wastedBytes": 30142
+     }
+    ],
+    "sortedBy": [
+     "wastedBytes"
+    ],
+    "skipSumming": [
+     "cacheLifetimeMs"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "wastedBytes": 7748646
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "cls-culprits-insight": {
+   "id": "cls-culprits-insight",
+   "title": "Przyczyny problemów związanych z przesunięciem układu",
+   "description": "Przesunięcia układu występują, gdy elementy poruszają się bez interakcji ze strony użytkownika. [Zbadaj przyczyny przesunięć układu](https://developer.chrome.com/docs/performance/insights/cls-culprit) takie jak dodanie lub usunięcie elementów lub zmiana czcionek podczas wczytywania strony.",
+   "score": 0,
+   "scoreDisplayMode": "numeric",
+   "metricSavings": {
+    "CLS": 0
+   },
+   "details": {
+    "type": "list",
+    "items": [
+     {
+      "type": "table",
+      "headings": [
+       {
+        "key": "node",
+        "valueType": "node",
+        "subItemsHeading": {
+         "key": "extra"
+        },
+        "label": "Element"
+       },
+       {
+        "key": "score",
+        "valueType": "numeric",
+        "subItemsHeading": {
+         "key": "cause",
+         "valueType": "text"
+        },
+        "granularity": 0.001,
+        "label": "Wynik przesunięcia układu"
+       }
+      ],
+      "items": [
+       {
+        "node": {
+         "type": "text",
+         "value": "Łącznie"
+        },
+        "score": 0.235110367359949
+       },
+       {
+        "node": {
+         "type": "node",
+         "lhId": "page-3-MAIN",
+         "path": "1,HTML,1,BODY,1,MAIN",
+         "selector": "body > main",
+         "boundingRect": {
+          "top": 18,
+          "bottom": 4122,
+          "left": 0,
+          "right": 1335,
+          "width": 1335,
+          "height": 4104
+         },
+         "snippet": "<main>",
+         "nodeLabel": "Baner wstawiony po załadowaniu\nWolna strona\n\nTreść strony, która przesunie się …"
+        },
+        "score": 0.235110367359949
+       }
+      ]
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "cumulative-layout-shift": {
+   "id": "cumulative-layout-shift",
+   "title": "Cumulative Layout Shift",
+   "description": "Zbiorcze przesunięcie układu to miara ruchu elementów w widocznym obszarze. [Więcej informacji o danych dotyczących zbiorczego przesunięcia układu](https://web.dev/articles/cls)",
+   "score": 0.53,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 0.235110367359949,
+   "numericUnit": "unitless",
+   "displayValue": "0,235",
+   "scoringOptions": {
+    "p10": 0.1,
+    "median": 0.25
+   },
+   "details": {
+    "type": "debugdata",
+    "items": [
+     {
+      "cumulativeLayoutShiftMainFrame": 0.235110367359949,
+      "newEngineResult": {
+       "cumulativeLayoutShift": 0.235110367359949,
+       "cumulativeLayoutShiftMainFrame": 0.235110367359949
+      },
+      "newEngineResultDiffered": false
+     }
+    ]
+   }
+  },
+  "diagnostics": {
+   "id": "diagnostics",
+   "title": "Diagnostics",
+   "description": "Collection of useful page vitals.",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "details": {
+    "type": "debugdata",
+    "items": [
+     {
+      "numRequests": 12,
+      "numScripts": 2,
+      "numStylesheets": 1,
+      "numFonts": 5,
+      "numTasks": 685,
+      "numTasksOver10ms": 3,
+      "numTasksOver25ms": 1,
+      "numTasksOver50ms": 1,
+      "numTasksOver100ms": 1,
+      "numTasksOver500ms": 1,
+      "rtt": 0.0192,
+      "throughput": 834552662.9189907,
+      "maxRtt": 0.0702,
+      "maxServerLatency": 3.0458,
+      "totalByteWeight": 7749969,
+      "totalTaskTime": 998.8939999999941,
+      "mainDocumentTransferSize": 1323
+     }
+    ]
+   }
+  },
+  "document-latency-insight": {
+   "id": "document-latency-insight",
+   "title": "Czas oczekiwania w przypadku żądania dokumentu",
+   "description": "Pierwsze żądanie sieciowe jest najważniejsze. [Zmniejsz jego opóźnienie](https://developer.chrome.com/docs/performance/insights/document-latency), unikając przekierowań, zapewniając szybką reakcję serwera i włączając kompresję tekstu.",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Szacunkowe przyspieszenie: 1110 ms",
+   "metricSavings": {
+    "FCP": 1100,
+    "LCP": 1100
+   },
+   "details": {
+    "type": "checklist",
+    "items": {
+     "noRedirects": {
+      "label": "Nie używa przekierowań",
+      "value": true
+     },
+     "serverResponseIsFast": {
+      "label": "Serwer zareagował z opóźnieniem (zaobserwowany czas: 1208 ms)",
+      "value": false
+     },
+     "usesCompression": {
+      "label": "Stosuje kompresję tekstu",
+      "value": true
+     }
+    },
+    "debugData": {
+     "type": "debugdata",
+     "redirectDuration": 0,
+     "serverResponseTime": 1208,
+     "uncompressedResponseBytes": 0,
+     "wastedBytes": 0
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "dom-size-insight": {
+   "id": "dom-size-insight",
+   "title": "Optymalizuj rozmiar DOM",
+   "description": "Duży DOM może wydłużać obliczenia stylów i przeformatowania układu, co wpływa na responsywność strony. Duży DOM zwiększy też wykorzystanie pamięci. [Jak unikać nadmiernego rozmiaru DOM](https://developer.chrome.com/docs/performance/insights/dom-size)",
+   "score": 1,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 15,
+   "numericUnit": "element",
+   "metricSavings": {
+    "INP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "statistic",
+      "valueType": "text",
+      "label": "Statystyki"
+     },
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": "Element"
+     },
+     {
+      "key": "value",
+      "valueType": "numeric",
+      "label": "Wartość"
+     }
+    ],
+    "items": [
+     {
+      "statistic": "Łączna liczba elementów",
+      "value": {
+       "type": "numeric",
+       "granularity": 1,
+       "value": 15
+      }
+     },
+     {
+      "statistic": "Głębokość DOM",
+      "node": {
+       "type": "node",
+       "lhId": "page-5-A",
+       "path": "1,HTML,1,BODY,0,HEADER,0,NAV,0,A",
+       "selector": "body > header > nav > a",
+       "boundingRect": {
+        "top": 0,
+        "bottom": 17,
+        "left": 0,
+        "right": 34,
+        "width": 34,
+        "height": 17
+       },
+       "snippet": "<a href=\"/\">",
+       "nodeLabel": "Start"
+      },
+      "value": {
+       "type": "numeric",
+       "granularity": 1,
+       "value": 4
+      }
+     },
+     {
+      "statistic": "Maksymalna liczba elementów podrzędnych",
+      "node": {
+       "type": "node",
+       "lhId": "page-3-MAIN",
+       "path": "1,HTML,1,BODY,1,MAIN",
+       "selector": "body > main",
+       "boundingRect": {
+        "top": 18,
+        "bottom": 4122,
+        "left": 0,
+        "right": 1335,
+        "width": 1335,
+        "height": 4104
+       },
+       "snippet": "<main>",
+       "nodeLabel": "Baner wstawiony po załadowaniu\nWolna strona\n\nTreść strony, która przesunie się …"
+      },
+      "value": {
+       "type": "numeric",
+       "granularity": 1,
+       "value": 7
+      }
+     }
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "totalElements": 15,
+     "maxChildren": 7,
+     "maxDepth": 4
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "duplicated-javascript-insight": {
+   "id": "duplicated-javascript-insight",
+   "title": "Duplikat kodu JavaScript",
+   "description": "Usuń z pakietów duże [duplikaty modułów JavaScript](https://developer.chrome.com/docs/performance/insights/duplicated-javascript), aby zmniejszyć ilość danych niepotrzebnie przesyłanych w sieci.",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "source",
+      "valueType": "code",
+      "subItemsHeading": {
+       "key": "url",
+       "valueType": "url"
+      },
+      "label": "Źródło"
+     },
+     {
+      "key": "wastedBytes",
+      "valueType": "bytes",
+      "subItemsHeading": {
+       "key": "sourceTransferBytes"
+      },
+      "granularity": 10,
+      "label": "Zduplikowane bajty"
+     }
+    ],
+    "items": [],
+    "debugData": {
+     "type": "debugdata",
+     "wastedBytes": 0
+    }
+   },
+   "guidanceLevel": 2
+  },
+  "first-contentful-paint": {
+   "id": "first-contentful-paint",
+   "title": "First Contentful Paint",
+   "description": "Pierwsze wyrenderowanie treści oznacza czas wyrenderowania pierwszego tekstu lub obrazu. [Więcej informacji o danych pierwszego wyrenderowania treści](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/)",
+   "score": 0.25,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 2114.8356000000003,
+   "numericUnit": "millisecond",
+   "displayValue": "2,1 s",
+   "scoringOptions": {
+    "p10": 934,
+    "median": 1600
+   }
+  },
+  "font-display-insight": {
+   "id": "font-display-insight",
+   "title": "Wyświetlanie czcionki",
+   "description": "Sugerujemy ustawienie właściwości [font-display](https://developer.chrome.com/docs/performance/insights/font-display) na swap lub optional, aby tekst był zawsze widoczny. Element swap można dodatkowo zoptymalizować za pomocą [zastąpień danych o czcionkach](https://developer.chrome.com/blog/font-fallbacks) – pozwoli to zmniejszyć przesunięcia układu.",
+   "score": 0.5,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Szacunkowe przyspieszenie: 10 ms",
+   "metricSavings": {
+    "FCP": 0,
+    "INP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "wastedMs",
+      "valueType": "ms",
+      "label": "Szacunkowe zmniejszenie rozmiaru"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/fonts/f0.woff2",
+      "wastedMs": 5
+     },
+     {
+      "url": "https://sklep.example/fonts/f1.woff2",
+      "wastedMs": 5
+     },
+     {
+      "url": "https://sklep.example/fonts/f2.woff2",
+      "wastedMs": 5
+     },
+     {
+      "url": "https://sklep.example/fonts/f3.woff2",
+      "wastedMs": 5
+     },
+     {
+      "url": "https://sklep.example/fonts/f4.woff2",
+      "wastedMs": 5
+     }
+    ],
+    "skipSumming": [
+     "wastedMs"
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "forced-reflow-insight": {
+   "id": "forced-reflow-insight",
+   "title": "Wymuszone przeformatowanie",
+   "description": "Wymuszony przepływ występuje, gdy JavaScript wysyła zapytania o właściwości geometryczne (takie jak offsetWidth) po unieważnieniu stylów przez zmianę stanu DOM. Może to spowodować obniżenie wydajności. Dowiedz się więcej o [wymuszonych przeformatowaniach](https://developer.chrome.com/docs/performance/insights/forced-reflow) i możliwych sposobach ich ograniczenia.",
+   "score": 1,
+   "scoreDisplayMode": "numeric",
+   "details": {
+    "type": "list",
+    "items": [
+     {
+      "type": "table",
+      "headings": [
+       {
+        "key": "source",
+        "valueType": "source-location",
+        "label": "Źródło"
+       },
+       {
+        "key": "reflowTime",
+        "valueType": "ms",
+        "granularity": 1,
+        "label": "Łączny czas przeformatowania"
+       }
+      ],
+      "items": []
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "image-delivery-insight": {
+   "id": "image-delivery-insight",
+   "title": "Ulepsz dostarczanie obrazów",
+   "description": "Skrócenie czasu pobierania obrazów może poprawić postrzegany czas wczytywania strony i LCP. [Dowiedz się więcej o optymalizowaniu rozmiaru obrazu](https://developer.chrome.com/docs/performance/insights/image-delivery)",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Szacunkowe zmniejszenie rozmiaru: 6053 KiB",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 4050
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": ""
+     },
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL",
+      "subItemsHeading": {
+       "key": "reason",
+       "valueType": "text"
+      }
+     },
+     {
+      "key": "totalBytes",
+      "valueType": "bytes",
+      "label": "Rozmiar zasobu"
+     },
+     {
+      "key": "wastedBytes",
+      "valueType": "bytes",
+      "label": "Szacunkowe zmniejszenie rozmiaru",
+      "subItemsHeading": {
+       "key": "wastedBytes",
+       "valueType": "bytes"
+      }
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-0-IMG",
+       "path": "1,HTML,1,BODY,1,MAIN,3,DIV,0,IMG",
+       "selector": "body > main > div#hero > img",
+       "boundingRect": {
+        "top": 452,
+        "bottom": 1310,
+        "left": 0,
+        "right": 1335,
+        "width": 1335,
+        "height": 858
+       },
+       "snippet": "<img src=\"/img/hero.png\" alt=\"Duży obraz główny\" style=\"width: 100%;\">",
+       "nodeLabel": "Duży obraz główny"
+      },
+      "url": "https://sklep.example/img/hero.png",
+      "totalBytes": 3989239,
+      "wastedBytes": 3798289,
+      "subItems": {
+       "type": "subitems",
+       "items": [
+        {
+         "reason": "Pobieranie tego obrazu może być szybsze, jeśli użyjesz nowoczesnego formatu (WebP, AVIF) lub zwiększysz kompresję obrazu.",
+         "wastedBytes": 3779239
+        },
+        {
+         "reason": "Ten plik obrazu jest większy niż powinien (1400x900) przy wyświetlanych wymiarach (1335x858). Aby zmniejszyć rozmiar pobierania obrazu, użyj obrazów elastycznych.",
+         "wastedBytes": 361877
+        }
+       ]
+      }
+     },
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-1-IMG",
+       "path": "1,HTML,1,BODY,1,MAIN,6,IMG",
+       "selector": "body > main > img",
+       "boundingRect": {
+        "top": 3618,
+        "bottom": 4118,
+        "left": 0,
+        "right": 800,
+        "width": 800,
+        "height": 500
+       },
+       "snippet": "<img src=\"/img/dol2.png\" alt=\"Obraz poniżej ekranu 2\" width=\"800\" height=\"500\">",
+       "nodeLabel": "Obraz poniżej ekranu 2"
+      },
+      "url": "https://sklep.example/img/dol2.png",
+      "totalBytes": 1266667,
+      "wastedBytes": 1200000,
+      "subItems": {
+       "type": "subitems",
+       "items": [
+        {
+         "reason": "Pobieranie tego obrazu może być szybsze, jeśli użyjesz nowoczesnego formatu (WebP, AVIF) lub zwiększysz kompresję obrazu.",
+         "wastedBytes": 1200000
+        }
+       ]
+      }
+     },
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-2-IMG",
+       "path": "1,HTML,1,BODY,1,MAIN,5,IMG",
+       "selector": "body > main > img",
+       "boundingRect": {
+        "top": 3114,
+        "bottom": 3614,
+        "left": 0,
+        "right": 800,
+        "width": 800,
+        "height": 500
+       },
+       "snippet": "<img src=\"/img/dol1.png\" alt=\"Obraz poniżej ekranu 1\" width=\"800\" height=\"500\">",
+       "nodeLabel": "Obraz poniżej ekranu 1"
+      },
+      "url": "https://sklep.example/img/dol1.png",
+      "totalBytes": 1266611,
+      "wastedBytes": 1199944,
+      "subItems": {
+       "type": "subitems",
+       "items": [
+        {
+         "reason": "Pobieranie tego obrazu może być szybsze, jeśli użyjesz nowoczesnego formatu (WebP, AVIF) lub zwiększysz kompresję obrazu.",
+         "wastedBytes": 1199944
+        }
+       ]
+      }
+     }
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "wastedBytes": 6198233
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "inp-breakdown-insight": {
+   "id": "inp-breakdown-insight",
+   "title": "Zestawienie INP",
+   "description": "Zacznij analizę [sposobów na poprawę INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) od najdłuższego elementu podrzędnego.",
+   "score": null,
+   "scoreDisplayMode": "notApplicable",
+   "guidanceLevel": 3
+  },
+  "interactive": {
+   "id": "interactive",
+   "title": "Time to Interactive",
+   "description": "Czas do pełnej interaktywności to czas, po którym strona staje się w pełni interaktywna. [Więcej informacji o danych dotyczących czasu do pełnej interaktywności](https://developer.chrome.com/docs/lighthouse/performance/interactive/)",
+   "score": 0.19,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 6685.8356,
+   "numericUnit": "millisecond",
+   "displayValue": "6,7 s"
+  },
+  "largest-contentful-paint": {
+   "id": "largest-contentful-paint",
+   "title": "Wyrenderowanie największej części treści",
+   "description": "Wyrenderowanie największej części treści oznacza czas wyrenderowania największego tekstu lub obrazu. [Więcej informacji o wartości wyrenderowania największej części treści](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+   "score": 0.02,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 6685.8356,
+   "numericUnit": "millisecond",
+   "displayValue": "6,7 s",
+   "scoringOptions": {
+    "p10": 1200,
+    "median": 2400
+   }
+  },
+  "layout-shifts": {
+   "id": "layout-shifts",
+   "title": "Unikaj dużych przesunięć układu",
+   "description": "To są największe przesunięcia układu zaobserwowane na stronie. Każdy element tabeli przedstawia jedno przesunięcie układu i pokazuje element, który przesunął się najbardziej. Pod każdym elementem znajdziesz listę możliwych głównych przyczyn, które doprowadziły do przesunięcia układu. Niektóre z tych przesunięć układu mogą nie być uwzględnione w wartości danych CLS z powodu [okienkowania](https://web.dev/articles/cls#what_is_cls). [Dowiedz się, jak poprawić wartość CLS](https://web.dev/articles/optimize-cls)",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Znaleziono 1 przesunięcie układu",
+   "metricSavings": {
+    "CLS": 0.23500000000000001
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "subItemsHeading": {
+       "key": "extra"
+      },
+      "label": "Element"
+     },
+     {
+      "key": "score",
+      "valueType": "numeric",
+      "subItemsHeading": {
+       "key": "cause",
+       "valueType": "text"
+      },
+      "granularity": 0.001,
+      "label": "Wynik przesunięcia układu"
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-3-MAIN",
+       "path": "1,HTML,1,BODY,1,MAIN",
+       "selector": "body > main",
+       "boundingRect": {
+        "top": 18,
+        "bottom": 4122,
+        "left": 0,
+        "right": 1335,
+        "width": 1335,
+        "height": 4104
+       },
+       "snippet": "<main>",
+       "nodeLabel": "Baner wstawiony po załadowaniu\nWolna strona\n\nTreść strony, która przesunie się …"
+      },
+      "score": 0.235110367359949
+     }
+    ]
+   },
+   "guidanceLevel": 2
+  },
+  "lcp-breakdown-insight": {
+   "id": "lcp-breakdown-insight",
+   "title": "Zestawienie LCP",
+   "description": "Każda [część ma określone strategie poprawy](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). W idealnym przypadku większość czasu LCP powinna być poświęcona na ładowanie zasobów, a nie na opóźnienia.",
+   "score": 0,
+   "scoreDisplayMode": "numeric",
+   "metricSavings": {
+    "LCP": 0
+   },
+   "details": {
+    "type": "list",
+    "items": [
+     {
+      "type": "table",
+      "headings": [
+       {
+        "key": "label",
+        "valueType": "text",
+        "label": "Podczęść"
+       },
+       {
+        "key": "duration",
+        "valueType": "ms",
+        "label": "Czas trwania"
+       }
+      ],
+      "items": [
+       {
+        "subpart": "timeToFirstByte",
+        "label": "Czas do pierwszego bajtu",
+        "duration": 1209.0360000305175
+       },
+       {
+        "subpart": "resourceLoadDelay",
+        "label": "Opóźnienie ładowania zasobów",
+        "duration": 1880.8889999694825
+       },
+       {
+        "subpart": "resourceLoadDuration",
+        "label": "Czas wczytywania zasobu",
+        "duration": 40.027
+       },
+       {
+        "subpart": "elementRenderDelay",
+        "label": "Opóźnienie renderowania elementu",
+        "duration": 20.964
+       }
+      ]
+     },
+     {
+      "type": "node",
+      "lhId": "page-0-IMG",
+      "path": "1,HTML,1,BODY,1,MAIN,3,DIV,0,IMG",
+      "selector": "body > main > div#hero > img",
+      "boundingRect": {
+       "top": 452,
+       "bottom": 1310,
+       "left": 0,
+       "right": 1335,
+       "width": 1335,
+       "height": 858
+      },
+      "snippet": "<img src=\"/img/hero.png\" alt=\"Duży obraz główny\" style=\"width: 100%;\">",
+      "nodeLabel": "Duży obraz główny"
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "lcp-discovery-insight": {
+   "id": "lcp-discovery-insight",
+   "title": "Wykrywanie żądań LCP",
+   "description": "[Zoptymalizuj LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery), zapewniając natychmiastową wykrywalność obrazu LCP w kodzie HTML i unikając leniwego ładowania",
+   "score": 0,
+   "scoreDisplayMode": "numeric",
+   "metricSavings": {
+    "LCP": 0
+   },
+   "details": {
+    "type": "list",
+    "items": [
+     {
+      "type": "checklist",
+      "items": {
+       "priorityHinted": {
+        "label": "Należy zastosować fetchpriority=high",
+        "value": false
+       },
+       "requestDiscoverable": {
+        "label": "Prośbę można znaleźć w dokumencie początkowym",
+        "value": false
+       },
+       "eagerlyLoaded": {
+        "label": "Zasoby LCP nie powinny używać atrybutu loading=lazy",
+        "value": true
+       }
+      }
+     },
+     {
+      "type": "node",
+      "lhId": "page-0-IMG",
+      "path": "1,HTML,1,BODY,1,MAIN,3,DIV,0,IMG",
+      "selector": "body > main > div#hero > img",
+      "boundingRect": {
+       "top": 452,
+       "bottom": 1310,
+       "left": 0,
+       "right": 1335,
+       "width": 1335,
+       "height": 858
+      },
+      "snippet": "<img src=\"/img/hero.png\" alt=\"Duży obraz główny\" style=\"width: 100%;\">",
+      "nodeLabel": "Duży obraz główny"
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "legacy-javascript-insight": {
+   "id": "legacy-javascript-insight",
+   "title": "Starszy kod JavaScript",
+   "description": "Elementy polyfill i przekształcenia umożliwiają obsługę nowych funkcji JavaScript przez starsze przeglądarki. Jednak nowoczesne przeglądarki nie potrzebują wielu takich elementów. Rozważ zmianę procesu kompilacji JavaScriptu, aby nie transpilować funkcji [podstawowych](https://web.dev/articles/baseline-and-polyfills), chyba że potrzebna jest obsługa starszych przeglądarek. [Dlaczego większość witryn może wdrażać kod ES6+ bez transpilacji](https://developer.chrome.com/docs/performance/insights/legacy-javascript)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "subItemsHeading": {
+       "key": "location",
+       "valueType": "source-location"
+      },
+      "label": "URL"
+     },
+     {
+      "key": null,
+      "valueType": "code",
+      "subItemsHeading": {
+       "key": "signal"
+      },
+      "label": ""
+     },
+     {
+      "key": "wastedBytes",
+      "valueType": "bytes",
+      "label": "Zmarnowane bajty"
+     }
+    ],
+    "items": [],
+    "debugData": {
+     "type": "debugdata",
+     "wastedBytes": 0
+    }
+   },
+   "guidanceLevel": 2
+  },
+  "long-tasks": {
+   "id": "long-tasks",
+   "title": "Unikaj długich zadań w wątku głównym",
+   "description": "Pokazuje najdłuższe zadania na liście w wątku głównym. Służy do rozpoznawania czynników, które mają największy wpływ na opóźnienia działania. [Jak unikać długich zadań w wątku głównym](https://web.dev/articles/optimize-long-tasks)",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "displayValue": "Znaleziono 1 długie zadanie",
+   "metricSavings": {
+    "TBT": 850
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "startTime",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Czas rozpoczęcia"
+     },
+     {
+      "key": "duration",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Czas trwania"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "duration": 909,
+      "startTime": 2925.8356000000003
+     }
+    ],
+    "sortedBy": [
+     "duration"
+    ],
+    "skipSumming": [
+     "startTime"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "urls": [
+      "https://sklep.example/static/duzy.js"
+     ],
+     "tasks": [
+      {
+       "urlIndex": 0,
+       "startTime": 2925.8,
+       "duration": 909,
+       "other": 909,
+       "scriptEvaluation": 0
+      }
+     ]
+    }
+   },
+   "guidanceLevel": 1
+  },
+  "main-thread-tasks": {
+   "id": "main-thread-tasks",
+   "title": "Tasks",
+   "description": "Lists the toplevel main thread tasks that executed during page load.",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "startTime",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Start Time"
+     },
+     {
+      "key": "duration",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "End Time"
+     }
+    ],
+    "items": [
+     {
+      "duration": 5.446,
+      "startTime": 1210.532
+     },
+     {
+      "duration": 20.448,
+      "startTime": 1215.987
+     },
+     {
+      "duration": 5.634,
+      "startTime": 1236.456
+     },
+     {
+      "duration": 909.099,
+      "startTime": 1268.672
+     },
+     {
+      "duration": 10.924,
+      "startTime": 2179.258
+     }
+    ]
+   }
+  },
+  "mainthread-work-breakdown": {
+   "id": "mainthread-work-breakdown",
+   "title": "Minimalizuje aktywność głównego wątku",
+   "description": "Pomyśl o skróceniu czasu poświęcanego na analizowanie, kompilowanie i wykonywanie kodu JS. Może w tym pomóc dostarczanie mniejszych ładunków JS. [Jak zminimalizować czas pracy z wątkiem głównym](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 998.8939999999983,
+   "numericUnit": "millisecond",
+   "displayValue": "1,0 s",
+   "metricSavings": {
+    "TBT": 850
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "groupLabel",
+      "valueType": "text",
+      "label": "Kategoria"
+     },
+     {
+      "key": "duration",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Spędzony czas"
+     }
+    ],
+    "items": [
+     {
+      "group": "scriptEvaluation",
+      "groupLabel": "Script Evaluation",
+      "duration": 902.3279999999986
+     },
+     {
+      "group": "other",
+      "groupLabel": "Other",
+      "duration": 66.12799999999979
+     },
+     {
+      "group": "styleLayout",
+      "groupLabel": "Style & Layout",
+      "duration": 12.569
+     },
+     {
+      "group": "scriptParseCompile",
+      "groupLabel": "Script Parsing & Compilation",
+      "duration": 8.817
+     },
+     {
+      "group": "garbageCollection",
+      "groupLabel": "Garbage Collection",
+      "duration": 3.6609999999999845
+     },
+     {
+      "group": "parseHTML",
+      "groupLabel": "Parse HTML & CSS",
+      "duration": 3.211
+     },
+     {
+      "group": "paintCompositeRender",
+      "groupLabel": "Rendering",
+      "duration": 2.1799999999999984
+     }
+    ],
+    "sortedBy": [
+     "duration"
+    ]
+   },
+   "guidanceLevel": 1
+  },
+  "max-potential-fid": {
+   "id": "max-potential-fid",
+   "title": "Maks. potencjalne opóźnienie po pierwszej interakcji",
+   "description": "Maksymalne opóźnienie po pierwszej interakcji, którego mogą doświadczyć użytkownicy, to czas wykonywania najdłuższego zadania. [Więcej informacji o danych dotyczących maksymalnego potencjalnego opóźnienia po pierwszej interakcji](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/)",
+   "score": 0,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 909,
+   "numericUnit": "millisecond",
+   "displayValue": "910 ms"
+  },
+  "metrics": {
+   "id": "metrics",
+   "title": "Metrics",
+   "description": "Collects all available metrics.",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "numericValue": 6686,
+   "numericUnit": "millisecond",
+   "details": {
+    "type": "debugdata",
+    "items": [
+     {
+      "firstContentfulPaint": 2115,
+      "largestContentfulPaint": 6686,
+      "interactive": 6686,
+      "speedIndex": 2768,
+      "totalBlockingTime": 859,
+      "maxPotentialFID": 909,
+      "cumulativeLayoutShift": 0.235110367359949,
+      "cumulativeLayoutShiftMainFrame": 0.235110367359949,
+      "lcpLoadDelay": 6557,
+      "lcpLoadDuration": 6641,
+      "timeToFirstByte": 1209,
+      "observedTimeOrigin": 0,
+      "observedTimeOriginTs": 273291464677,
+      "observedNavigationStart": 0,
+      "observedNavigationStartTs": 273291464677,
+      "observedFirstPaint": 2200,
+      "observedFirstPaintTs": 273293664192,
+      "observedFirstContentfulPaint": 2200,
+      "observedFirstContentfulPaintTs": 273293664192,
+      "observedFirstContentfulPaintAllFrames": 2200,
+      "observedFirstContentfulPaintAllFramesTs": 273293664192,
+      "observedLargestContentfulPaint": 3151,
+      "observedLargestContentfulPaintTs": 273294615593,
+      "observedLargestContentfulPaintAllFrames": 3151,
+      "observedLargestContentfulPaintAllFramesTs": 273294615593,
+      "observedTraceEnd": 4585,
+      "observedTraceEndTs": 273296049402,
+      "observedLoad": 2199,
+      "observedLoadTs": 273293663867,
+      "observedDomContentLoaded": 2190,
+      "observedDomContentLoadedTs": 273293655078,
+      "observedCumulativeLayoutShift": 0.235110367359949,
+      "observedCumulativeLayoutShiftMainFrame": 0.235110367359949,
+      "observedFirstVisualChange": 2218,
+      "observedFirstVisualChangeTs": 273293682677,
+      "observedLastVisualChange": 3164,
+      "observedLastVisualChangeTs": 273294628677,
+      "observedSpeedIndex": 3005,
+      "observedSpeedIndexTs": 273294470018
+     },
+     {
+      "lcpInvalidated": false
+     }
+    ]
+   }
+  },
+  "modern-http-insight": {
+   "id": "modern-http-insight",
+   "title": "Nowoczesny protokół HTTP",
+   "description": "Protokoły HTTP/2 i HTTP/3 mają wiele zalet w porównaniu z HTTP/1.1, np. multipleksowanie. [Więcej informacji o korzystaniu z nowoczesnego protokołu HTTP](https://developer.chrome.com/docs/performance/insights/modern-http)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "protocol",
+      "valueType": "text",
+      "label": "Protokół"
+     }
+    ],
+    "items": []
+   },
+   "guidanceLevel": 3
+  },
+  "network-dependency-tree-insight": {
+   "id": "network-dependency-tree-insight",
+   "title": "Drzewo zależności sieciowych",
+   "description": "Aby przyspieszyć ładowanie strony, [unikaj tworzenia łańcuchów żądań krytycznych](https://developer.chrome.com/docs/performance/insights/network-dependency-tree): skróć łańcuchy, zmniejsz rozmiar pobieranych zasobów lub opóźnij pobieranie zasobów, które nie są niezbędne.",
+   "score": 0,
+   "scoreDisplayMode": "numeric",
+   "metricSavings": {
+    "LCP": 0
+   },
+   "details": {
+    "type": "list",
+    "items": [
+     {
+      "type": "list-section",
+      "value": {
+       "type": "network-tree",
+       "chains": {
+        "80EA99540EC1A73057953549136EFE2A": {
+         "url": "https://sklep.example/wolna",
+         "navStartToEndTime": 1243,
+         "transferSize": 1323,
+         "isLongest": true,
+         "children": {
+          "9476.2": {
+           "url": "https://sklep.example/static/duzy.css",
+           "navStartToEndTime": 1268,
+           "transferSize": 381683,
+           "isLongest": true,
+           "children": {
+            "9476.16": {
+             "url": "https://sklep.example/fonts/f4.woff2",
+             "navStartToEndTime": 2233,
+             "transferSize": 30142,
+             "isLongest": true,
+             "children": {}
+            },
+            "9476.15": {
+             "url": "https://sklep.example/fonts/f3.woff2",
+             "navStartToEndTime": 2225,
+             "transferSize": 30142,
+             "children": {}
+            },
+            "9476.14": {
+             "url": "https://sklep.example/fonts/f2.woff2",
+             "navStartToEndTime": 2217,
+             "transferSize": 30142,
+             "children": {}
+            },
+            "9476.13": {
+             "url": "https://sklep.example/fonts/f1.woff2",
+             "navStartToEndTime": 2208,
+             "transferSize": 30142,
+             "children": {}
+            },
+            "9476.12": {
+             "url": "https://sklep.example/fonts/f0.woff2",
+             "navStartToEndTime": 2199,
+             "transferSize": 30142,
+             "children": {}
+            }
+           }
+          },
+          "9476.3": {
+           "url": "https://sklep.example/static/duzy.js",
+           "navStartToEndTime": 1263,
+           "transferSize": 653120,
+           "children": {}
+          },
+          "9476.4": {
+           "url": "https://cdn.widget.example/widget.js",
+           "navStartToEndTime": 1251,
+           "transferSize": 40187,
+           "children": {}
+          }
+         }
+        }
+       },
+       "longestChain": {
+        "duration": 2233
+       }
+      }
+     },
+     {
+      "type": "list-section",
+      "title": "Źródła połączone w trybie preconnect",
+      "description": "Wskazówki [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) pomagają przeglądarce nawiązać połączenie wcześniej w procesie wczytywania strony, co pozwala zaoszczędzić czas podczas wysyłania pierwszego żądania do tego źródła. Poniżej znajdziesz listę źródeł, z którymi strona nawiązała połączenie w trybie preconnect.",
+      "value": {
+       "type": "text",
+       "value": "nie nawiązano połączeń ze źródłami w trybie preconnect"
+      }
+     },
+     {
+      "type": "list-section",
+      "title": "Kandydaci do połączenia w trybie preconnect",
+      "description": "Dodaj wskazówki [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) do najważniejszych źródeł, ale staraj się używać ich nie więcej niż 4.",
+      "value": {
+       "type": "text",
+       "value": "Żadne dodatkowe źródła nie są dobrymi kandydatami do połączenia w trybie preconnect"
+      }
+     }
+    ]
+   },
+   "guidanceLevel": 1
+  },
+  "network-requests": {
+   "id": "network-requests",
+   "title": "Network Requests",
+   "description": "Lists the network requests that were made during page load.",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "protocol",
+      "valueType": "text",
+      "label": "Protocol"
+     },
+     {
+      "key": "networkRequestTime",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Network Request Time"
+     },
+     {
+      "key": "networkEndTime",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Network End Time"
+     },
+     {
+      "key": "transferSize",
+      "valueType": "bytes",
+      "displayUnit": "kb",
+      "granularity": 1,
+      "label": "Transfer Size"
+     },
+     {
+      "key": "resourceSize",
+      "valueType": "bytes",
+      "displayUnit": "kb",
+      "granularity": 1,
+      "label": "Resource Size"
+     },
+     {
+      "key": "statusCode",
+      "valueType": "text",
+      "label": "Status Code"
+     },
+     {
+      "key": "mimeType",
+      "valueType": "text",
+      "label": "MIME Type"
+     },
+     {
+      "key": "resourceType",
+      "valueType": "text",
+      "label": "Resource Type"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/wolna",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 0,
+      "networkRequestTime": 0.47699999809265137,
+      "networkEndTime": 1208.8379999995232,
+      "finished": true,
+      "transferSize": 1323,
+      "resourceSize": 1168,
+      "statusCode": 200,
+      "mimeType": "text/html",
+      "resourceType": "Document",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/static/duzy.css",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 1238.3269999623299,
+      "networkRequestTime": 1238.852999985218,
+      "networkEndTime": 1263.4269999861717,
+      "finished": true,
+      "transferSize": 381683,
+      "resourceSize": 381527,
+      "statusCode": 200,
+      "mimeType": "text/css",
+      "resourceType": "Stylesheet",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 1238.6669999957085,
+      "networkRequestTime": 1239.4859999418259,
+      "networkEndTime": 1258.4480000138283,
+      "finished": true,
+      "transferSize": 653120,
+      "resourceSize": 652950,
+      "statusCode": 200,
+      "mimeType": "application/javascript",
+      "resourceType": "Script",
+      "priority": "High",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://cdn.widget.example/widget.js",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 1238.7649999856949,
+      "networkRequestTime": 1239.6779999732971,
+      "networkEndTime": 1249.1269999742508,
+      "finished": true,
+      "transferSize": 40187,
+      "resourceSize": 40018,
+      "statusCode": 200,
+      "mimeType": "application/javascript",
+      "resourceType": "Script",
+      "priority": "High",
+      "experimentalFromMainFrame": true,
+      "entity": "localhost"
+     },
+     {
+      "url": "https://sklep.example/img/dol1.png",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 1238.867999970913,
+      "networkRequestTime": 1239.776999950409,
+      "networkEndTime": 1259.6959999799728,
+      "finished": true,
+      "transferSize": 1266754,
+      "resourceSize": 1266611,
+      "statusCode": 200,
+      "mimeType": "image/png",
+      "resourceType": "Image",
+      "priority": "Medium",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/img/dol2.png",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 1238.9390000104904,
+      "networkRequestTime": 1241.035000026226,
+      "networkEndTime": 1263.0009999871254,
+      "finished": true,
+      "transferSize": 1266810,
+      "resourceSize": 1266667,
+      "statusCode": 200,
+      "mimeType": "image/png",
+      "resourceType": "Image",
+      "priority": "Medium",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/fonts/f0.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 2181.1769999861717,
+      "networkRequestTime": 2190.173999965191,
+      "networkEndTime": 2197.792999982834,
+      "finished": true,
+      "transferSize": 30142,
+      "resourceSize": 30000,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/fonts/f1.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 2199.1729999780655,
+      "networkRequestTime": 2200.483999967575,
+      "networkEndTime": 2207.817999958992,
+      "finished": true,
+      "transferSize": 30142,
+      "resourceSize": 30000,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/fonts/f2.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 2208.537000000477,
+      "networkRequestTime": 2209.4639999866486,
+      "networkEndTime": 2216.0770000219345,
+      "finished": true,
+      "transferSize": 30142,
+      "resourceSize": 30000,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/fonts/f3.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 2217.003000020981,
+      "networkRequestTime": 2217.8749999403954,
+      "networkEndTime": 2224.8069999814034,
+      "finished": true,
+      "transferSize": 30142,
+      "resourceSize": 30000,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/fonts/f4.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 2225.6229999661446,
+      "networkRequestTime": 2226.4020000100136,
+      "networkEndTime": 2232.0559999346733,
+      "finished": true,
+      "transferSize": 30142,
+      "resourceSize": 30000,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     },
+     {
+      "url": "https://sklep.example/img/hero.png",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 3089.4829999804497,
+      "networkRequestTime": 3089.977999985218,
+      "networkEndTime": 3129.5099999904633,
+      "finished": true,
+      "transferSize": 3989382,
+      "resourceSize": 3989239,
+      "statusCode": 200,
+      "mimeType": "image/png",
+      "resourceType": "Image",
+      "priority": "High",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+     }
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "networkStartTimeTs": 273291465119.00003,
+     "initiators": [
+      {
+       "type": "parser",
+       "url": "https://sklep.example/wolna",
+       "lineNumber": 3,
+       "columnNumber": 47
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/wolna",
+       "lineNumber": 4,
+       "columnNumber": 30
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/wolna",
+       "lineNumber": 5,
+       "columnNumber": 47
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/wolna",
+       "lineNumber": 11,
+       "columnNumber": 79
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/wolna",
+       "lineNumber": 12,
+       "columnNumber": 79
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/static/duzy.css"
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/static/duzy.css"
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/static/duzy.css"
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/static/duzy.css"
+      },
+      {
+       "type": "parser",
+       "url": "https://sklep.example/static/duzy.css"
+      }
+     ]
+    }
+   }
+  },
+  "network-rtt": {
+   "id": "network-rtt",
+   "title": "Czasy błądzenia w sieci (Network Round Trip Times)",
+   "description": "Czas błądzenia w sieci (RTT) ma duży wpływ na szybkość działania. Jeśli RTT do źródła jest duży, serwery znajdujące się bliżej użytkownika mogą przyśpieszyć działanie. [Więcej informacji o czasie błądzenia](https://hpbn.co/primer-on-latency-and-bandwidth/)",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "numericValue": 0.0702,
+   "numericUnit": "millisecond",
+   "displayValue": "0 ms",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "origin",
+      "valueType": "text",
+      "label": "URL"
+     },
+     {
+      "key": "rtt",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Spędzony czas"
+     }
+    ],
+    "items": [
+     {
+      "origin": "https://cdn.widget.example",
+      "rtt": 0.0702
+     },
+     {
+      "origin": "https://sklep.example",
+      "rtt": 0.0192
+     }
+    ],
+    "sortedBy": [
+     "rtt"
+    ]
+   }
+  },
+  "network-server-latency": {
+   "id": "network-server-latency",
+   "title": "Opóźnienia backendu serwera",
+   "description": "Opóźnienie serwera może wpływać na szybkość stron internetowych. Jeśli opóźnienie serwera źródłowego jest duże, serwer może być przeciążony lub mieć mało wydajny backend. [Więcej informacji o czasie reakcji serwera](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall)",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "numericValue": 3.0458,
+   "numericUnit": "millisecond",
+   "displayValue": "0 ms",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "origin",
+      "valueType": "text",
+      "label": "URL"
+     },
+     {
+      "key": "serverResponseTime",
+      "valueType": "ms",
+      "granularity": 1,
+      "label": "Spędzony czas"
+     }
+    ],
+    "items": [
+     {
+      "origin": "https://cdn.widget.example",
+      "serverResponseTime": 3.0458
+     },
+     {
+      "origin": "https://sklep.example",
+      "serverResponseTime": 2.9177999999999997
+     }
+    ],
+    "sortedBy": [
+     "serverResponseTime"
+    ]
+   }
+  },
+  "non-composited-animations": {
+   "id": "non-composited-animations",
+   "title": "Unikaj nieskomponowanych animacji",
+   "description": "Nieskomponowane animacje mogą działać nieprawidłowo i zwiększać CLS. [Jak unikać nieskomponowanych animacji](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+   "score": null,
+   "scoreDisplayMode": "notApplicable",
+   "metricSavings": {
+    "CLS": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "subItemsHeading": {
+       "key": "failureReason",
+       "valueType": "text"
+      },
+      "label": "Element"
+     }
+    ],
+    "items": []
+   },
+   "guidanceLevel": 2
+  },
+  "redirects": {
+   "id": "redirects",
+   "title": "Unikaj wielokrotnych przekierowań",
+   "description": "Przekierowania wprowadzają dodatkowe opóźnienia przed załadowaniem strony. [Jak unikać przekierowań strony](https://developer.chrome.com/docs/lighthouse/performance/redirects/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "",
+   "metricSavings": {
+    "LCP": 0,
+    "FCP": 0
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [],
+    "items": [],
+    "overallSavingsMs": 0
+   },
+   "guidanceLevel": 2
+  },
+  "render-blocking-insight": {
+   "id": "render-blocking-insight",
+   "title": "Prośby o zablokowanie renderowania",
+   "description": "Żądania blokują początkowe renderowanie strony, co może opóźniać LCP. [Opóźnianie lub wstawianie](https://developer.chrome.com/docs/performance/insights/render-blocking) może skierować te żądania sieciowe poza ścieżkę krytyczną.",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "displayValue": "Szacunkowe przyspieszenie: 1950 ms",
+   "metricSavings": {
+    "FCP": 1950,
+    "LCP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "totalBytes",
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych"
+     },
+     {
+      "key": "wastedMs",
+      "valueType": "timespanMs",
+      "label": "Czas trwania"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/static/duzy.css",
+      "totalBytes": 381683,
+      "wastedMs": 723
+     },
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "totalBytes": 653120,
+      "wastedMs": 1043
+     },
+     {
+      "url": "https://cdn.widget.example/widget.js",
+      "totalBytes": 40187,
+      "wastedMs": 243
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  },
+  "resource-summary": {
+   "id": "resource-summary",
+   "title": "Resources Summary",
+   "description": "Aggregates all network requests and groups them by type",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "label",
+      "valueType": "text",
+      "label": "Typ zasobu"
+     },
+     {
+      "key": "requestCount",
+      "valueType": "numeric",
+      "label": "Żądania"
+     },
+     {
+      "key": "transferSize",
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych"
+     }
+    ],
+    "items": [
+     {
+      "resourceType": "total",
+      "label": "Łącznie",
+      "requestCount": 12,
+      "transferSize": 7749969
+     },
+     {
+      "resourceType": "image",
+      "label": "Obraz",
+      "requestCount": 3,
+      "transferSize": 6522946
+     },
+     {
+      "resourceType": "script",
+      "label": "Skrypt",
+      "requestCount": 2,
+      "transferSize": 693307
+     },
+     {
+      "resourceType": "stylesheet",
+      "label": "Arkusz stylów",
+      "requestCount": 1,
+      "transferSize": 381683
+     },
+     {
+      "resourceType": "font",
+      "label": "Czcionka",
+      "requestCount": 5,
+      "transferSize": 150710
+     },
+     {
+      "resourceType": "document",
+      "label": "Dokument",
+      "requestCount": 1,
+      "transferSize": 1323
+     },
+     {
+      "resourceType": "media",
+      "label": "Multimedia",
+      "requestCount": 0,
+      "transferSize": 0
+     },
+     {
+      "resourceType": "other",
+      "label": "Inne",
+      "requestCount": 0,
+      "transferSize": 0
+     },
+     {
+      "resourceType": "third-party",
+      "label": "Zewnętrzne",
+      "requestCount": 1,
+      "transferSize": 40187
+     }
+    ]
+   }
+  },
+  "server-response-time": {
+   "id": "server-response-time",
+   "title": "Skróć wstępny czas reakcji serwera",
+   "description": "Zadbaj o to, aby czas reakcji serwera był jak najkrótszy dla głównego dokumentu na stronie, bo to od niego zależą wszystkie inne żądania. [Więcej informacji o czasie do pierwszego bajtu](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/)",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 1208,
+   "numericUnit": "millisecond",
+   "displayValue": "Czas odpowiedzi głównego dokumentu: 1210 ms",
+   "metricSavings": {
+    "FCP": 1100,
+    "LCP": 1100
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "responseTime",
+      "valueType": "timespanMs",
+      "label": "Spędzony czas"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/wolna",
+      "responseTime": 1208
+     }
+    ],
+    "overallSavingsMs": 1108
+   },
+   "guidanceLevel": 1
+  },
+  "speed-index": {
+   "id": "speed-index",
+   "title": "Speed Index",
+   "description": "Speed Index wskazuje, jak szybko strona zapełnia się widocznymi treściami. [Więcej informacji o danych Speed Index](https://developer.chrome.com/docs/lighthouse/performance/speed-index/)",
+   "score": 0.33,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 2767.8650437660945,
+   "numericUnit": "millisecond",
+   "displayValue": "2,8 s",
+   "scoringOptions": {
+    "p10": 1311,
+    "median": 2300
+   }
+  },
+  "third-parties-insight": {
+   "id": "third-parties-insight",
+   "title": "Spoza witryny",
+   "description": "Kod spoza witryny może znacznie spowalniać wczytywanie stron. [Ogranicz i opóźnij wczytywanie takiego kodu](https://developer.chrome.com/docs/performance/insights/third-parties), aby nadać priorytet treściom ze swojej strony.",
+   "score": 1,
+   "scoreDisplayMode": "informative",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "entity",
+      "valueType": "text",
+      "label": "Spoza witryny",
+      "subItemsHeading": {
+       "key": "url",
+       "valueType": "url"
+      }
+     },
+     {
+      "key": "transferSize",
+      "granularity": 1,
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych",
+      "subItemsHeading": {
+       "key": "transferSize"
+      }
+     },
+     {
+      "key": "mainThreadTime",
+      "granularity": 1,
+      "valueType": "ms",
+      "label": "Czas w wątku głównym",
+      "subItemsHeading": {
+       "key": "mainThreadTime"
+      }
+     }
+    ],
+    "items": [
+     {
+      "entity": "localhost",
+      "mainThreadTime": 0.5839999914169312,
+      "transferSize": 40187,
+      "subItems": {
+       "type": "subitems",
+       "items": [
+        {
+         "url": "https://cdn.widget.example/widget.js",
+         "mainThreadTime": 0.5839999914169312,
+         "transferSize": 40187
+        }
+       ]
+      }
+     }
+    ],
+    "isEntityGrouped": true
+   },
+   "guidanceLevel": 3
+  },
+  "total-blocking-time": {
+   "id": "total-blocking-time",
+   "title": "Total Blocking Time",
+   "description": "Wyrażona w milisekundach suma wszystkich okresów między pierwszym wyrenderowaniem treści a czasem do pełnej interaktywności, gdy długość zadania przekroczyła 50 ms. [Więcej informacji o łącznym czasie blokowania](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/)",
+   "score": 0.08,
+   "scoreDisplayMode": "numeric",
+   "numericValue": 859,
+   "numericUnit": "millisecond",
+   "displayValue": "860 ms",
+   "scoringOptions": {
+    "p10": 150,
+    "median": 350
+   }
+  },
+  "total-byte-weight": {
+   "id": "total-byte-weight",
+   "title": "Unikaj bardzo dużych ładunków sieciowych",
+   "description": "Duże ładunki sieciowe powodują wyższe koszty dla użytkowników i są mocno powiązane z długim czasem ładowania. [Jak zmniejszyć ładunki](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/)",
+   "score": 0.5,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 7749969,
+   "numericUnit": "byte",
+   "displayValue": "Łączny rozmiar to 7568 KiB",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "totalBytes",
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/img/hero.png",
+      "totalBytes": 3989382
+     },
+     {
+      "url": "https://sklep.example/img/dol2.png",
+      "totalBytes": 1266810
+     },
+     {
+      "url": "https://sklep.example/img/dol1.png",
+      "totalBytes": 1266754
+     },
+     {
+      "url": "https://sklep.example/static/duzy.js",
+      "totalBytes": 653120
+     },
+     {
+      "url": "https://sklep.example/static/duzy.css",
+      "totalBytes": 381683
+     },
+     {
+      "url": "https://cdn.widget.example/widget.js",
+      "totalBytes": 40187
+     },
+     {
+      "url": "https://sklep.example/fonts/f0.woff2",
+      "totalBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f1.woff2",
+      "totalBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f2.woff2",
+      "totalBytes": 30142
+     },
+     {
+      "url": "https://sklep.example/fonts/f3.woff2",
+      "totalBytes": 30142
+     }
+    ],
+    "sortedBy": [
+     "totalBytes"
+    ]
+   },
+   "guidanceLevel": 1
+  },
+  "unminified-css": {
+   "id": "unminified-css",
+   "title": "Minifikuj CSS",
+   "description": "Minifikacja plików CSS może zmniejszyć ładunki sieciowe. [Jak zmniejszać pliki CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [],
+    "items": [],
+    "overallSavingsMs": 0,
+    "overallSavingsBytes": 0,
+    "sortedBy": [
+     "wastedBytes"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "metricSavings": {
+      "FCP": 0,
+      "LCP": 0
+     }
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "unminified-javascript": {
+   "id": "unminified-javascript",
+   "title": "Minifikuj JavaScript",
+   "description": "Minifikacja plików JavaScript może zmniejszyć ładunki i skrócić czas analizowania skryptów. [Jak minifikować kod JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "",
+   "warnings": [],
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [],
+    "items": [],
+    "overallSavingsMs": 0,
+    "overallSavingsBytes": 0,
+    "sortedBy": [
+     "wastedBytes"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "metricSavings": {
+      "FCP": 0,
+      "LCP": 0
+     }
+    }
+   },
+   "guidanceLevel": 3
+  },
+  "unsized-images": {
+   "id": "unsized-images",
+   "title": "Elementy graficzne nie mają bezpośrednio określonych atrybutów `width` ani `height`",
+   "description": "W elementach graficznych określ wyraźnie szerokość i wysokość, aby ograniczyć przesunięcia układu i ulepszyć CLS. [Jak ustawić wymiary obrazu](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+   "score": 0.5,
+   "scoreDisplayMode": "metricSavings",
+   "metricSavings": {
+    "CLS": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": ""
+     },
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/img/hero.png",
+      "node": {
+       "type": "node",
+       "lhId": "1-0-IMG",
+       "path": "1,HTML,1,BODY,1,MAIN,3,DIV,0,IMG",
+       "selector": "body > main > div#hero > img",
+       "boundingRect": {
+        "top": 452,
+        "bottom": 1310,
+        "left": 0,
+        "right": 1335,
+        "width": 1335,
+        "height": 858
+       },
+       "snippet": "<img src=\"/img/hero.png\" alt=\"Duży obraz główny\" style=\"width: 100%;\">",
+       "nodeLabel": "Duży obraz główny"
+      }
+     }
+    ]
+   },
+   "guidanceLevel": 4
+  },
+  "unused-css-rules": {
+   "id": "unused-css-rules",
+   "title": "Ogranicz nieużywany kod CSS",
+   "description": "Ogranicz nieużywane reguły z arkuszy stylów i opóźnij ładowanie kodu CSS, który nie jest używany w części strony widocznej na ekranie. W ten sposób zmniejszysz ilość danych przesyłanych w sieci. [Jak ograniczyć ilość nieużywanego kodu CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/)",
+   "score": 0,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 280,
+   "numericUnit": "millisecond",
+   "displayValue": "Szacunkowe zmniejszenie rozmiaru: 373 KiB",
+   "metricSavings": {
+    "FCP": 300,
+    "LCP": 300
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [
+     {
+      "key": "url",
+      "valueType": "url",
+      "label": "URL"
+     },
+     {
+      "key": "totalBytes",
+      "valueType": "bytes",
+      "label": "Rozmiar przesłanych danych"
+     },
+     {
+      "key": "wastedBytes",
+      "valueType": "bytes",
+      "label": "Szacunkowe zmniejszenie rozmiaru"
+     }
+    ],
+    "items": [
+     {
+      "url": "https://sklep.example/static/duzy.css",
+      "wastedBytes": 381446,
+      "wastedPercent": 99.97876952351996,
+      "totalBytes": 381527
+     }
+    ],
+    "overallSavingsMs": 280,
+    "overallSavingsBytes": 381446,
+    "sortedBy": [
+     "wastedBytes"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "metricSavings": {
+      "FCP": 320,
+      "LCP": 280
+     }
+    }
+   },
+   "guidanceLevel": 1
+  },
+  "unused-javascript": {
+   "id": "unused-javascript",
+   "title": "Ogranicz nieużywany JavaScript",
+   "description": "Ogranicz nieużywany JavaScript i opóźnij ładowanie skryptów do momentu, aż będą wymagane. W ten sposób zmniejszysz ilość danych przesyłanych w sieci. [Jak zmniejszyć ilość nieużywanego kodu JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/)",
+   "score": 1,
+   "scoreDisplayMode": "metricSavings",
+   "numericValue": 0,
+   "numericUnit": "millisecond",
+   "displayValue": "",
+   "metricSavings": {
+    "FCP": 0,
+    "LCP": 0
+   },
+   "details": {
+    "type": "opportunity",
+    "headings": [],
+    "items": [],
+    "overallSavingsMs": 0,
+    "overallSavingsBytes": 0,
+    "sortedBy": [
+     "wastedBytes"
+    ],
+    "debugData": {
+     "type": "debugdata",
+     "metricSavings": {
+      "FCP": 0,
+      "LCP": 0
+     }
+    }
+   },
+   "guidanceLevel": 1
+  },
+  "user-timings": {
+   "id": "user-timings",
+   "title": "Znaczniki i odcinki Czasu działań użytkownika",
+   "description": "Do aplikacji możesz dodać obsługę interfejsu User Timing API, aby mierzyć rzeczywistą szybkość aplikacji z punktu widzenia użytkownika. [Więcej informacji o znacznikach czasu działań użytkownika](https://developer.chrome.com/docs/lighthouse/performance/user-timings/)",
+   "score": null,
+   "scoreDisplayMode": "notApplicable",
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "name",
+      "valueType": "text",
+      "label": "Nazwa"
+     },
+     {
+      "key": "timingType",
+      "valueType": "text",
+      "label": "Typ"
+     },
+     {
+      "key": "startTime",
+      "valueType": "ms",
+      "granularity": 0.01,
+      "label": "Czas rozpoczęcia"
+     },
+     {
+      "key": "duration",
+      "valueType": "ms",
+      "granularity": 0.01,
+      "label": "Czas trwania"
+     }
+    ],
+    "items": []
+   },
+   "guidanceLevel": 2
+  },
+  "viewport-insight": {
+   "id": "viewport-insight",
+   "title": "Zoptymalizuj widoczny obszar dla telefonów",
+   "description": "Interakcje dotykowe mogą być [opóźnione nawet o 300 ms](https://developer.chrome.com/docs/performance/insights/viewport), jeśli widoczny obszar nie jest zoptymalizowany dla telefonów.",
+   "score": 1,
+   "scoreDisplayMode": "numeric",
+   "metricSavings": {
+    "INP": 0
+   },
+   "details": {
+    "type": "table",
+    "headings": [
+     {
+      "key": "node",
+      "valueType": "node",
+      "label": ""
+     }
+    ],
+    "items": [
+     {
+      "node": {
+       "type": "node",
+       "lhId": "page-4-META",
+       "path": "1,HTML,0,HEAD,2,META",
+       "selector": "head > meta",
+       "boundingRect": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "height": 0
+       },
+       "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+       "nodeLabel": "head > meta"
+      }
+     }
+    ]
+   },
+   "guidanceLevel": 3
+  }
+ }
+}

@@ -1,0 +1,174 @@
+# Audytowanie Stron – pliki, których nie przechowujemy w repozytorium.
+# Narzędzia Node.js instaluje `scripts\install_tools.bat` (npm ci z tools/node/package-lock.json),
+# środowisko Pythona – `scripts\setup_env.bat`.
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Środowiska i sekrety (klucze API program trzyma w Windows Credential Manager, nie w plikach)
+.venv/
+venv/
+env/
+.env
+.env.*
+.pypirc
+
+# Budowa i wydanie Windows (scripts/build_windows.py)
+build/
+dist/
+
+# Narzędzia Node.js – instalowane przez npm ci, nie przechowywane w repozytorium
+tools/node/node_modules/
+# Inno Setup w trybie przenośnym (budowa instalatora, scripts/build_installer.py)
+tools/innosetup/
+tools/innosetup-pobranie/
+
+# Testy, analizatory i katalogi tymczasowe
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.coverage
+.coverage.*
+htmlcov/
+.tmp/
+.test-tmp*/
+.pytest-tmp*/
+artifacts/
+
+# Dane programu i dzienniki (prawdziwe dane leżą w %LOCALAPPDATA%\AudytowanieStronPublic)
+*.log
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Pliki specyfikacji PyInstaller generowane automatycznie – śledzony jest tylko plik projektu
+*.spec
+!packaging/windows/audytowanie_stron.spec
+
+# Edytory i system
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Public-edition generated runtimes and private data
+tools/ms-playwright/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+settings.ini
+*.exe
+*.msi
+*.pfx
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+.vscode/
+
+# Local-only release evidence and additional private artifacts
+RAPORT_WYDANIA.md
+*.dmp
+*.lnk
+*.bak
+*.backup
+*.db3
+*.jks
+*.kdbx
+*.secret
+*.token
+
+.r-*/
+
+# --- Dodatkowe reguły przygotowane przed publikacją kodu źródłowego ---------------------------
+# Sekrety i dane uwierzytelniające (aplikacja trzyma klucze API w Windows Credential Manager)
+!.env.example
+/api_keys*
+/api-keys*
+/apikey*
+/token*.txt
+/tokens*.txt
+/secrets.*
+/secret*.txt
+config.local.*
+*.local.json
+*.local.ini
+*.local.toml
+*.local.yaml
+*.local.yml
+/credentials*
+service-account*.json
+.netrc
+.git-credentials
+.npmrc
+.aws/
+.ssh/
+id_rsa*
+id_ed25519*
+*.keystore
+*.gpg
+
+# Prywatne raporty audytowe i wydaniowe (powstają lokalnie, nie są częścią kodu)
+/AUDYT_*.md
+/RAPORT_*.md
+/FINALIZACJA_*.md
+/GOTOWOSC_*.md
+/WYDANIE_*.md
+/MANIFEST_*
+/audyty/
+/raporty-prywatne/
+/reports-private/
+
+# Lokalna kopia dawnego profilu Pillow (tylko dla właściciela; patrz nagłówek scripts/build_icons.py)
+/requirements-icons.txt
+
+# Artefakty testów i pokrycia
+pytest.xml
+junit*.xml
+coverage.xml
+.nox/
+.tox/
+playwright-report/
+test-results/
+.hypothesis/
+
+# Środowiska, cache i budowa
+.venv*/
+node_modules/
+.cache/
+*.egg-info
+*.whl
+*.pyc
+
+# Archiwa i paczki wydania (EXE i ZIP nie trafiają do repozytorium kodu)
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.cab
+
+# Katalogi narzędzi AI i edytorów, lokalne ustawienia agentów
+.claude/
+.kilo/
+.kilocode/
+.codex/
+.cursor/
+.aider*
+.continue/
+.windsurf/
+.mcp.json
+CLAUDE.local.md

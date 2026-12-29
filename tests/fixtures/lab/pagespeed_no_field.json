@@ -1,0 +1,12 @@
+{
+ "captchaResult": "CAPTCHA_NOT_NEEDED",
+ "kind": "pagespeedonline#result",
+ "id": "https://sklep.example/nowa",
+ "loadingExperience": {
+  "initial_url": "https://sklep.example/nowa"
+ },
+ "originLoadingExperience": {
+  "initial_url": "https://sklep.example/nowa"
+ },
+ "analysisUTCTimestamp": "2026-09-29T19:00:00.000Z"
+}
