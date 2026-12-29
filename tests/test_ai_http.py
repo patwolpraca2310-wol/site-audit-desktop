@@ -363,18 +363,34 @@ def test_tls_handshake_respects_connect_timeout_and_cancel() -> None:
                 connection.close()
 
 
-def test_default_tls_context_verifies_certificates_and_requires_tls_1_2() -> None:
-    """Klucze API nie mogą pójść przez TLS 1.0/1.1 ani do serwera bez sprawdzonego certyfikatu."""
+def handshake_floor(context: ssl.SSLContext) -> ssl.TLSVersion:
+    """Podnosi dolną granicę TLS przez prawdziwe wywołanie ``_handshake`` na milczącym gnieździe."""
+    left, right = socket.socketpair()
+    now = time.monotonic()
+    try:
+        with pytest.raises(Exception):  # noqa: B017, PT011 - oczekiwany błąd limitu czasu
+            StdlibTransport._handshake(left, "localhost", context, now + 0.3, now + 0.3, None)
+    finally:
+        left.close()
+        right.close()
+    return context.minimum_version
+
+
+def test_default_tls_context_verifies_certificates() -> None:
+    """Klucze API nie mogą pójść do serwera bez sprawdzonego certyfikatu i nazwy hosta."""
     context = StdlibTransport()._context()
-    assert context.minimum_version >= ssl.TLSVersion.TLSv1_2
     assert context.verify_mode == ssl.CERT_REQUIRED
     assert context.check_hostname is True
 
 
-def test_injected_tls_context_is_raised_to_tls_1_2_but_never_lowered() -> None:
+def test_handshake_requires_tls_1_2_for_default_and_injected_contexts() -> None:
+    assert handshake_floor(StdlibTransport()._context()) >= ssl.TLSVersion.TLSv1_2
     weak = ssl.create_default_context()
     weak.minimum_version = ssl.TLSVersion.TLSv1
-    assert StdlibTransport(ssl_context=weak)._context().minimum_version == ssl.TLSVersion.TLSv1_2
+    assert handshake_floor(weak) == ssl.TLSVersion.TLSv1_2
+
+
+def test_handshake_never_lowers_a_stricter_minimum_version() -> None:
     strict = ssl.create_default_context()
     strict.minimum_version = ssl.TLSVersion.TLSv1_3
-    assert StdlibTransport(ssl_context=strict)._context().minimum_version == ssl.TLSVersion.TLSv1_3
+    assert handshake_floor(strict) == ssl.TLSVersion.TLSv1_3

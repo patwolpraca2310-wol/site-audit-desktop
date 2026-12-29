@@ -248,13 +248,7 @@ class StdlibTransport:
     def _context(self) -> ssl.SSLContext:
         if self._ssl_context is None:
             self._ssl_context = ssl.create_default_context()  # weryfikacja certyfikatu i nazwy
-        context = self._ssl_context
-        # Żądania niosą klucze API: nigdy przez TLS 1.0 ani 1.1. Od Pythona 3.10 domyślnie jest
-        # to 1.2, ale dolna granica jest ustawiana jawnie, także dla kontekstu podanego z zewnątrz
-        # (podnosi tylko minimum, nigdy go nie obniża).
-        if context.minimum_version < ssl.TLSVersion.TLSv1_2:
-            context.minimum_version = ssl.TLSVersion.TLSv1_2
-        return context
+        return self._ssl_context
 
     @staticmethod
     def _handshake(
@@ -265,6 +259,11 @@ class StdlibTransport:
         deadline: float,
         cancel: CancelToken | None,
     ) -> ssl.SSLSocket:
+        # Żądania niosą klucze API: nigdy przez TLS 1.0 ani 1.1. Od Pythona 3.10 domyślnie jest to
+        # 1.2, ale dolna granica jest ustawiana jawnie tuż przed użyciem, także dla kontekstu
+        # podanego z zewnątrz (podnosi tylko minimum, nigdy go nie obniża).
+        if context.minimum_version < ssl.TLSVersion.TLSv1_2:
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
         tls = context.wrap_socket(sock, server_hostname=host, do_handshake_on_connect=False)
         try:
             tls.setblocking(False)
