@@ -1,5 +1,7 @@
 # Audytowanie Stron
 
+[![CI](https://github.com/patwolpraca2310-wol/site-audit-desktop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/patwolpraca2310-wol/site-audit-desktop/actions/workflows/ci.yml)
+
 **Version 2.8.0 · Windows desktop application · Source code preview**
 
 A desktop application that automates website audits: it crawls a site, runs technical, SEO, accessibility and UX checks, measures performance with Lighthouse, scores the findings deterministically, keeps an immutable local history and produces HTML and PDF reports. Optional AI models (Gemini, DeepSeek) interpret the saved results using the user's own API key. The user interface and the generated reports are in Polish; this documentation is in English.
@@ -25,7 +27,7 @@ A website audit usually means stitching several tools together (a crawler, Light
 - **Local-first.** HTML, URL and whole-site audits, accessibility, UX, Lighthouse, history, comparison and reports all work without any API key or paid service.
 - **Integrations behind clean interfaces:** Gemini and DeepSeek for interpretation, Google PageSpeed Insights (off by default), local Lighthouse and axe-core, Chromium through Playwright, Windows Credential Manager for keys.
 - **Immutable, checksummed SQLite snapshots** with schema migrations and a before/after comparison.
-- **Large automated test suite** that runs offline: 1493 passing tests (see [Testing and quality assurance](#testing-and-quality-assurance)), plus Ruff, Pyrefly, Bandit, Gitleaks, TruffleHog, pip-audit and npm audit runs before publication.
+- **Large automated test suite** that runs offline: 1496 passing tests on GitHub-hosted Windows runners (see [Testing and quality assurance](#testing-and-quality-assurance)), plus Ruff, Pyrefly, Bandit, Gitleaks, TruffleHog, pip-audit and npm audit runs before publication.
 - **Honest documentation:** data flows, residual risks, third-party licences and open questions are written down in [docs/](docs/).
 
 ## What the application does
@@ -105,14 +107,14 @@ Details, residual risks and the verification performed are in [docs/security.md]
 
 - **AI payload.** Target address and site name, scores and counters, a selection of the most important findings (title, description, recommendation, up to three example URLs each), addresses of the most important pages, performance metrics and, for comparisons, the earlier audit. Findings can contain short excerpts of the audited page, such as a title or heading. **Not sent:** API keys, cookies, tokens, local paths, full HTML or page content, logs and the history database; secret-like values are masked before sending. The interface states this before an AI model is used. The provider processes the request under its own terms (DeepSeek is a provider outside the EU). Do not use it for sites or data you are not allowed to share with a third party.
 - **Chrome and Lighthouse.** Lighthouse runs a local Chrome. Besides the audited page, that Chrome may contact Google services on its own. This traffic passes through the same network guard, the interface says so next to the Lighthouse options in **Nowy audyt**, and the application does not put any audit result or key into it. Choose **Bez Lighthouse** to avoid it.
-- **Setup time.** Installing the tools downloads packages from PyPI, the npm registry and the Playwright download server. GitHub Actions (not yet run) would also contact GitHub.
+- **Setup time.** Installing the tools downloads packages from PyPI, the npm registry and the Playwright download server. The optional GitHub Actions workflow downloads the same packages on GitHub-hosted runners.
 
 ## Testing and quality assurance
 
-- **Automated tests:** 1493 tests pass in a clean installation built only from the files of this repository (about 9 minutes; 9 more are skipped on purpose: manual tests with real AI keys, tests of a built executable and one TLS test that antivirus software can intercept on a local address). Unit, integration, security, UI and report tests use synthetic data, a local web server, an in-memory credential store and a network guard that allows loopback traffic only. They never call an AI provider, PageSpeed or a real website.
+- **Automated tests:** 1496 tests pass on GitHub-hosted `windows-latest` runners in a clean checkout (two consecutive runs of the same commit, about 11 to 13 minutes each; 8 more are skipped on purpose: manual tests with real AI keys and tests of a built executable). Before the shortcut fix described in [docs/testing.md](docs/testing.md), a clean local installation built only from the files of this repository passed 1493 tests. Unit, integration, security, UI and report tests use synthetic data, a local web server, an in-memory credential store and a network guard that allows loopback traffic only. They never call an AI provider, PageSpeed or a real website.
 - **Static analysis:** Ruff (lint and format) and Pyrefly (types) report no problems. Bandit reports no high or medium findings; the SQL-building warnings are explained next to the code and covered by an injection test.
 - **Dependency and secret scanning:** pip-audit and `npm audit` report no known vulnerabilities in the project's requirements files and in `tools/node/package-lock.json`, Gitleaks and TruffleHog (run locally, offline) report no secrets. The only known advisory concerns Pillow, which is an optional dependency of one maintainer script and is not part of the application or of any requirements file (see [docs/security.md](docs/security.md)).
-- **Continuous integration:** `.github/workflows/ci.yml` (quality, tests, dependency audit, secret scan; actions pinned by commit) has been checked with actionlint but **has not run on GitHub yet**.
+- **Continuous integration:** `.github/workflows/ci.yml` (quality, tests, dependency audit, secret scan; actions pinned by commit) passed in two consecutive runs of the same commit on GitHub-hosted runners (a push run and a manual run). All four jobs were green. The weekly scheduled run has not been observed yet, and two runs do not show long-term stability.
 - **What this does not prove:** passing tests show that the checked behaviour works on the tested Windows 11 and Python 3.12 setup. They do not prove the absence of defects, and the application has not been used in production.
 
 Run the tests yourself as described in [Development](#development) and [docs/testing.md](docs/testing.md).
@@ -208,7 +210,7 @@ Start with [`examples/demo-page.html`](examples/demo-page.html) in **Nowy audyt 
 - Windows only; the interface and reports are Polish only.
 - Automated accessibility and UX checks are partial and do not prove WCAG conformance.
 - The application has been tested by its own automated suite and by runs on one Windows 11 machine with Python 3.12. It has no production history, no independent penetration test and no certification.
-- The GitHub Actions workflow is written but has not been run on GitHub.
+- The GitHub Actions workflow has been confirmed on one commit only (two green runs); the scheduled weekly run and behaviour over time are not yet observed.
 - Lighthouse and Chromium need a local installation (about 700 MiB) and a short path.
 - The Chrome started by Lighthouse may contact Google services on its own (see [Data sent to external services](#data-sent-to-external-services)).
 - The HTTP client ignores system proxy settings, which can block audits in some corporate networks.

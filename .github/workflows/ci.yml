@@ -1,7 +1,7 @@
 # Continuous integration for Audytowanie Stron (Windows desktop application).
 #
-# STATUS: this workflow was written and its individual steps were exercised locally. It has NOT
-# been run on GitHub-hosted runners yet. Check the first run on GitHub before relying on it.
+# STATUS: the workflow passed in two consecutive runs of the same commit on GitHub-hosted
+# runners (a push run and a manual run). The weekly scheduled run has not been observed yet.
 #
 # The workflow needs no private keys: no AI provider key, no PageSpeed key and no repository
 # secret. The only credential involved is the automatic, read-only GITHUB_TOKEN. The test suite
