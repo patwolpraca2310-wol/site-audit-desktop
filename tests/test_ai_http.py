@@ -369,3 +369,12 @@ def test_default_tls_context_verifies_certificates_and_requires_tls_1_2() -> Non
     assert context.minimum_version >= ssl.TLSVersion.TLSv1_2
     assert context.verify_mode == ssl.CERT_REQUIRED
     assert context.check_hostname is True
+
+
+def test_injected_tls_context_is_raised_to_tls_1_2_but_never_lowered() -> None:
+    weak = ssl.create_default_context()
+    weak.minimum_version = ssl.TLSVersion.TLSv1
+    assert StdlibTransport(ssl_context=weak)._context().minimum_version == ssl.TLSVersion.TLSv1_2
+    strict = ssl.create_default_context()
+    strict.minimum_version = ssl.TLSVersion.TLSv1_3
+    assert StdlibTransport(ssl_context=strict)._context().minimum_version == ssl.TLSVersion.TLSv1_3
