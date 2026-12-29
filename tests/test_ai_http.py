@@ -361,3 +361,11 @@ def test_tls_handshake_respects_connect_timeout_and_cancel() -> None:
             thread.join(5)
             for connection in accepted:
                 connection.close()
+
+
+def test_default_tls_context_verifies_certificates_and_requires_tls_1_2() -> None:
+    """Klucze API nie mogą pójść przez TLS 1.0/1.1 ani do serwera bez sprawdzonego certyfikatu."""
+    context = StdlibTransport()._context()
+    assert context.minimum_version >= ssl.TLSVersion.TLSv1_2
+    assert context.verify_mode == ssl.CERT_REQUIRED
+    assert context.check_hostname is True

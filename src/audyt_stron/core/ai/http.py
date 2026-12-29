@@ -247,7 +247,11 @@ class StdlibTransport:
 
     def _context(self) -> ssl.SSLContext:
         if self._ssl_context is None:
-            self._ssl_context = ssl.create_default_context()  # weryfikacja certyfikatu i nazwy
+            context = ssl.create_default_context()  # weryfikacja certyfikatu i nazwy
+            # Żądania niosą klucze API: nigdy przez TLS 1.0 ani 1.1 (domyślnie od Pythona 3.10
+            # jest to 1.2, ale wartość jest ustawiona jawnie, niezależnie od wersji i OpenSSL).
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
+            self._ssl_context = context
         return self._ssl_context
 
     @staticmethod
