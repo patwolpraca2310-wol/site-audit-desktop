@@ -7,7 +7,7 @@
     "node": ">=22.19"
   },
   "dependencies": {
-    "axe-core": "4.13.0",
+    "axe-core": "4.14.1",
     "lighthouse": "13.5.0"
   }
 }
