@@ -1,6 +1,6 @@
 # Third-party components and asset inventory
 
-This is a technical inventory of licence metadata, obligations and open questions. It is **not legal advice** and it does not grant or assign any right. The project owner has not yet chosen an application licence; this inventory does not decide it and does not assign rights in the application's own source, logo, icons or artwork that nobody has confirmed.
+This is a technical inventory of licence metadata, obligations and open questions. It is **not legal advice** and it does not grant or assign any right. The project owner has decided to reserve all rights in the application's own source code and artwork and not to grant an open-source or any other licence (statement of 2026-12-29); this inventory records that decision and does not extend it to third-party components, which keep their own licences.
 
 ## Two separate questions
 
@@ -10,16 +10,16 @@ Publishing the source code and distributing a built executable create different 
 
 | Topic | Situation | Status |
 | --- | --- | --- |
-| Application licence | None chosen. Without a licence file the repository grants no permission to reuse the code. | **OWNER DECISION REQUIRED** (no licence was added or recommended by this inventory). |
-| Right to publish the code | Authorship and any employer or tool-related claims were not and cannot be verified by a technical review. | **OWNER CONFIRMATION REQUIRED.** |
+| Application licence | None granted: all rights reserved by the project owner (decision of 2026-12-29). Nothing in the repository permits reuse of the code beyond what law and the GitHub Terms of Service allow for public repositories. | Decided by the owner. Third-party components keep their licences; the reservation does not limit them. |
+| Right to publish the code | Authorship and any employer or tool-related claims were not and cannot be verified by a technical review. | The project owner stated on 2026-12-29 that they hold the rights to publish the code. This is the owner's statement, not a technical finding; if the code was written under a contract or on behalf of an organisation, that is for the owner to have settled. |
 | Python dependencies (PySide6/Qt, Playwright, pytest, Ruff, Pyrefly) | Referenced by pinned version in `requirements*.txt`; their code is **not** copied into the repository and is downloaded by the user from PyPI. | No redistribution; licence terms apply to whoever installs them. |
 | Node packages (Lighthouse, axe-core and transitive packages) | Referenced by `tools/node/package-lock.json`; `node_modules` is not in the repository. | No redistribution. |
 | Chromium | Downloaded by Playwright on the user's machine into `tools/ms-playwright`; not in the repository. | No redistribution. |
 | axe-core copy in `src/audyt_stron/resources/vendor/axe-core/` | The only third-party code copied into the repository: axe-core 4.13.0, MPL-2.0, identical (SHA-256) to the npm release, with `LICENSE.txt` and `LICENSE-3RD-PARTY.txt` kept next to it. | Keep the licence files and headers; keep the file unmodified or publish modifications under MPL-2.0. Upstream source: [axe-core v4.13.0](https://github.com/dequelabs/axe-core/tree/v4.13.0). |
 | Interface icons (38 SVG files) | Taken from Lucide, `lucide-static` 1.95.0, ISC licence (some icons derive from Feather, MIT). Origin and changes per file: `src/audyt_stron/resources/icons/PROVENANCE.md`; full licence text: `src/audyt_stron/resources/icons/LICENSE-LUCIDE.txt`. | Documented. Keep both files with the icons. |
-| Logo and screenshots | Logo: AI-generated image (C2PA manifest), rights unconfirmed; screenshots show the logo and the interface. | **OWNER CONFIRMATION REQUIRED** before publication. |
+| Logo and screenshots | Logo: AI-generated image (C2PA manifest); screenshots show the logo and the interface. | The project owner stated on 2026-12-29 that they hold the rights to publish the logo and the graphics. The origin note stays in this document. |
 | Example PDF | `examples/demo-report.pdf` embeds subsets of **Noto Sans**, **Noto Sans Mono** and **Noto Sans Math** (SIL Open Font License 1.1, copyright The Noto Project Authors), which permits embedding in documents. No Microsoft font is embedded. | Documented; see "Fonts" below. |
-| `tools/node/package.json` | Declares `"license": "UNLICENSED"` (an npm marker for private packages). | Update together with the licence decision. |
+| `tools/node/package.json` | Declares `"license": "UNLICENSED"` (an npm marker for private packages). | Consistent with the all-rights-reserved decision; no change needed. |
 
 ### 2. Distributing an executable or installer (not prepared)
 
@@ -30,7 +30,7 @@ No executable or installer is part of this repository and none is prepared for p
 - **FFmpeg** inside the browser download (LGPL or GPL components depending on the build): include the licence text and a source offer*.
 - **Node.js** (MIT plus bundled third-party licences) and **npm packages** (Lighthouse and transitive packages): include their notices; six packages had no licence text at the package root*.
 - **Python** (PSF licence), **PyInstaller** (GPL with the bootloader exception that permits non-GPL applications) and **pyinstaller-hooks-contrib**.
-- **The application's own licence** and rights in the logo and icons.
+- **The application's own terms**: no licence is granted (all rights reserved); distributing an executable would need the owner's own distribution terms.
 - **Code signing**: the executable is unsigned and has empty company and copyright fields in its version resource*.
 - The build script already collects the licence files that exist into `third-party-notices/` together with this inventory, but that collection is incomplete as listed above.
 
@@ -109,9 +109,9 @@ The 03-dashboard and 05-settings screenshots were regenerated after the Dashboar
 | Resource | Licence / provenance | Status |
 | --- | --- | --- |
 | `src/audyt_stron/resources/vendor/axe-core/axe.min.js`, `pl.json`, `VERSION` | axe-core 4.13.0, MPL-2.0 with Exhibit B in the distributed licence text. Local minified JavaScript and third-party notice match the installed npm release by SHA-256. | Preserve `LICENSE.txt`, `LICENSE-3RD-PARTY.txt` and copyright headers. Corresponding source: [axe-core v4.13.0](https://github.com/dequelabs/axe-core/tree/v4.13.0), [npm release](https://www.npmjs.com/package/axe-core/v/4.13.0). MPL-covered files remain subject to MPL; covered source and any modifications must be made available under its terms. |
-| `assets/IKONA.png`, app PNGs and ICO | Original project graphic and derived icon sizes. The source image has an embedded C2PA manifest indicating AI image generation (see above); no licence or author metadata. | **OWNER CONFIRMATION REQUIRED** for public redistribution rights; generated sizes do not independently establish rights. |
+| `assets/IKONA.png`, app PNGs and ICO | Original project graphic and derived icon sizes. The source image has an embedded C2PA manifest indicating AI image generation (see above); no licence or author metadata. | The project owner stated on 2026-12-29 that they hold the rights to publish the logo in this repository. That is the owner's statement; it was not verified independently, and the C2PA manifest is not a licence. Keep this provenance note. |
 | SVG UI/QSS icons | Lucide `lucide-static` 1.95.0 (ISC; part of the set derives from Feather, MIT), replaced the earlier icons of unconfirmed origin on 2026-12-22. Licence text and per-file provenance next to the icons. | Documented. Keep `LICENSE-LUCIDE.txt` and `PROVENANCE.md` with the icons. |
-| `resources/report/*.css` and chart generation code | Existing first-party source, no separate third-party stylesheet or chart asset metadata observed. | Owner must confirm rights in first-party source with application licence decision. |
+| `resources/report/*.css` and chart generation code | Existing first-party source, no separate third-party stylesheet or chart asset metadata observed. | Covered by the owner's all-rights-reserved decision for first-party source. |
 | Example HTML, JSON, HTML/PDF reports and screenshots | Synthetic local fixture audited by this edition. The example PDF was printed with Noto Sans, Noto Sans Mono and Noto Sans Math embedded (SIL OFL 1.1); see "Fonts" below. The example HTML names system fonts only and embeds none. | Application media rights follow owner confirmation. |
 | Test fixtures and fakes | Synthetic inputs, local HTTP routes and lab-response fixtures; reserved example domains are used for business-demo content. | No customer history included. Some fixture literals exercise URL/credential/privacy handling and are intentionally synthetic. |
 

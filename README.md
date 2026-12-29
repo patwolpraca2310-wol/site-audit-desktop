@@ -6,7 +6,7 @@
 
 A desktop application that automates website audits: it crawls a site, runs technical, SEO, accessibility and UX checks, measures performance with Lighthouse, scores the findings deterministically, keeps an immutable local history and produces HTML and PDF reports. Optional AI models (Gemini, DeepSeek) interpret the saved results using the user's own API key. The user interface and the generated reports are in Polish; this documentation is in English.
 
-> **Status of this repository.** This is a source-code preview. The application licence has **not been chosen yet** (see [Licensing](#licensing)), so this repository grants no permission to reuse the code. No executable or installer is distributed. The project was **built with AI coding agents** (see [How this project was built](#how-this-project-was-built)). It is not certified, not independently penetration-tested and has not been used in production; see [Known limitations](#known-limitations). The GitHub Actions workflow is written but has not run on GitHub yet.
+> **Status of this repository.** This is a source-code preview published for viewing. **All rights are reserved** and no open-source licence is granted (see [Licensing](#licensing)); third-party components keep their own licences. No executable or installer is distributed. The project was **built with AI coding agents** (see [How this project was built](#how-this-project-was-built)). It is not certified, not independently penetration-tested and has not been used in production; see [Known limitations](#known-limitations). The GitHub Actions workflow passed in two consecutive runs of the same commit on GitHub-hosted runners (see [Testing and quality assurance](#testing-and-quality-assurance)).
 
 ![Audit results from an offline demonstration](docs/screenshots/02-audit-result.png)
 
@@ -93,6 +93,8 @@ The application fetches addresses supplied by the user and renders hostile pages
 - PDF export loads local HTML only, with scripts disabled and every network request blocked.
 - Allowing private networks (for example to audit a local development site) is an explicit opt-in: `AUDYT_STRON_PUBLIC_ALLOW_PRIVATE_NETWORK=1`.
 - Your API keys exist only in Windows Credential Manager. No key is shipped with the application, and the application has no telemetry and no automatic update check.
+
+**Reporting a vulnerability:** please use GitHub's private vulnerability reporting (Security tab, "Report a vulnerability"), not a public issue; see [SECURITY.md](SECURITY.md).
 
 Details, residual risks and the verification performed are in [docs/security.md](docs/security.md). This is a description of the measures taken and checked by the project's own tests and scans. It is **not** a certification or a guarantee, and no independent penetration test has been done.
 
@@ -227,4 +229,6 @@ The public edition stores settings, logs and history under `%LOCALAPPDATA%\Audyt
 
 ## Licensing
 
-**The application's own licence is pending the owner's decision.** Until a licence file is added, nothing in this repository grants permission to use, copy or redistribute the source code or the logo. Third-party components keep their own licences: the interface icons are Lucide (ISC, with MIT-licensed Feather parts; texts in `src/audyt_stron/resources/icons/`), the bundled axe-core is MPL-2.0, and the example PDF embeds Noto fonts under the SIL Open Font License. [docs/dependencies.md](docs/dependencies.md) lists everything, separates the obligations that apply to publishing the **source code** from those that apply to distributing an **executable**, and names the items whose origin or rights the owner still has to confirm. This is a technical inventory, not legal advice.
+**All rights reserved.** The application's own source code, documentation and project artwork in this repository are the property of the project owner, who has chosen **not** to grant any licence: this is not open-source software. Nothing here gives permission to copy, modify, redistribute, sublicense or use the code or the logo beyond what applicable law and the GitHub Terms of Service allow for public repositories (viewing and forking within GitHub). The project owner stated on 2026-12-29 that they hold the rights to publish the code and the graphics, including the AI-generated logo, in this repository; the logo's origin stays documented in [docs/dependencies.md](docs/dependencies.md). To ask for permission, use the contact options of the repository owner's GitHub profile.
+
+**Third-party components keep their own licences, and this reservation does not limit any right those licences give you:** the interface icons are Lucide (ISC, with MIT-licensed Feather parts; texts in `src/audyt_stron/resources/icons/`), the bundled axe-core is MPL-2.0 (files unmodified, licence texts kept next to them), and the example PDF embeds Noto fonts under the SIL Open Font License. [docs/dependencies.md](docs/dependencies.md) lists everything and separates the obligations that apply to publishing the **source code** from those that apply to distributing an **executable**. This is a technical inventory, not legal advice.

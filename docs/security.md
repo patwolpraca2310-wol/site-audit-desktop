@@ -59,4 +59,12 @@ The history database contains content of audited websites and is not encrypted. 
 
 `.gitignore` excludes environments, caches, build output, databases, logs, key and certificate files, private audit reports and agent tool directories. Test secrets are synthetic and assembled at run time (`tests/fake_secrets.py`) so that no key-shaped literal exists in the source. The CI workflow runs Gitleaks, Bandit, `pip-audit` and `npm audit`; the same tools were run locally before publication (results are in the local correction report, which is not part of the repository). A pattern scan cannot prove the absence of all secrets.
 
-Report a suspected vulnerability privately to the repository owner; do not open a public issue with exploit details. (A contact address is to be added by the owner.)
+## Reporting a vulnerability
+
+Report a suspected vulnerability **privately**, not in a public issue or pull request:
+
+1. Open the repository's **Security** tab and choose **Report a vulnerability** (GitHub private vulnerability reporting, direct link: <https://github.com/patwolpraca2310-wol/site-audit-desktop/security/advisories/new>).
+2. Describe what you found, the affected file or feature, the steps to reproduce it and the effect you expect. Do not include real API keys, personal data or the content of a real audited website; synthetic examples are enough.
+3. Please give the owner reasonable time to fix the problem before you disclose it publicly.
+
+The project is maintained by one owner without a guaranteed response time. Reports are handled in good faith on a best-effort basis. The scope is the application code in this repository; vulnerabilities in third-party components (Qt, Chromium, Lighthouse, axe-core and others) should be reported to their own projects. See also [SECURITY.md](../SECURITY.md).

@@ -703,14 +703,85 @@ def desktop_shortcut() -> Path:
     return Path(desktop) / f"{APP_NAME} (Public).lnk"
 
 
+# Odczyt skrótu przez IShellLinkW (Unicode), tak samo jak zapis w create_shortcut.ps1.
+# Obiekt COM WScript.Shell czyta przez stronę kodową ANSI i zniekształca polskie litery w ścieżce,
+# gdy strona kodowa systemu ich nie zawiera.
+READ_SHORTCUT_SCRIPT = r"""
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+namespace AcceptanceShortcut {
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+    internal class ShellLinkCoClass { }
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown),
+     Guid("000214F9-0000-0000-C000-000000000046")]
+    internal interface IShellLinkW {
+        void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder file,
+            int cch, IntPtr findData, uint flags);
+        void GetIDList(out IntPtr pidl);
+        void SetIDList(IntPtr pidl);
+        void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder name, int cch);
+        void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string name);
+        void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder dir, int cch);
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string dir);
+        void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder args, int cch);
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string args);
+        void GetHotkey(out short hotkey);
+        void SetHotkey(short hotkey);
+        void GetShowCmd(out int showCmd);
+        void SetShowCmd(int showCmd);
+        void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder icon,
+            int cch, out int index);
+        void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string icon, int index);
+        void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string path, uint reserved);
+        void Resolve(IntPtr hwnd, uint flags);
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string file);
+    }
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown),
+     Guid("0000010B-0000-0000-C000-000000000046")]
+    internal interface IPersistFile {
+        void GetClassID(out Guid classId);
+        [PreserveSig] int IsDirty();
+        void Load([MarshalAs(UnmanagedType.LPWStr)] string file, uint mode);
+        void Save([MarshalAs(UnmanagedType.LPWStr)] string file,
+            [MarshalAs(UnmanagedType.Bool)] bool remember);
+        void SaveCompleted([MarshalAs(UnmanagedType.LPWStr)] string file);
+        void GetCurFile([MarshalAs(UnmanagedType.LPWStr)] out string file);
+    }
+    public static class Reader {
+        public static string[] Read(string link) {
+            IShellLinkW shell = (IShellLinkW)new ShellLinkCoClass();
+            try {
+                ((IPersistFile)shell).Load(link, 0);
+                StringBuilder target = new StringBuilder(32768);
+                StringBuilder work = new StringBuilder(32768);
+                StringBuilder icon = new StringBuilder(32768);
+                StringBuilder args = new StringBuilder(32768);
+                int index;
+                shell.GetPath(target, target.Capacity, IntPtr.Zero, 4);  // SLGP_RAWPATH
+                shell.GetWorkingDirectory(work, work.Capacity);
+                shell.GetIconLocation(icon, icon.Capacity, out index);
+                shell.GetArguments(args, args.Capacity);
+                return new string[] {
+                    target.ToString(), work.ToString(), icon.ToString() + "," + index,
+                    args.ToString() };
+            } finally {
+                Marshal.ReleaseComObject(shell);
+            }
+        }
+    }
+}
+'@
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$r = [AcceptanceShortcut.Reader]::Read($env:LINK)
+@{t = $r[0]; w = $r[1]; i = $r[2]; a = $r[3]} | ConvertTo-Json
+"""
+
+
 def read_shortcut(link: Path) -> dict[str, str]:
-    script = (
-        "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:LINK);"
-        "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
-        "@{t=$s.TargetPath;w=$s.WorkingDirectory;i=$s.IconLocation;a=$s.Arguments} | ConvertTo-Json"
-    )
     output = subprocess.run(
-        ["powershell", "-NoProfile", "-Command", script],
+        ["powershell", "-NoProfile", "-Command", READ_SHORTCUT_SCRIPT],
         capture_output=True,
         check=False,
         env=dict(os.environ, LINK=str(link)),
