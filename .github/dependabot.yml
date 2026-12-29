@@ -1,17 +1,38 @@
-# Weekly update proposals. Dependabot only opens pull requests; nothing is merged automatically.
+# Version-update proposals: one grouped pull request per ecosystem, once a month.
+# Dependabot only opens pull requests; nothing is merged automatically. Every pull request runs
+# the full Windows CI, so the grouping and the monthly schedule also keep the CI usage small.
+#
+# Vulnerability monitoring is separate and unaffected: Dependabot alerts and security updates
+# are repository settings, and security updates are grouped here too (applies-to: security-updates).
 version: 2
 updates:
   - package-ecosystem: pip
     directory: "/"
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      python-dependencies:
+        patterns: ["*"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: "/tools/node"
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      node-tools:
+        patterns: ["*"]
+      node-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns: ["*"]

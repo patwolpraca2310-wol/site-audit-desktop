@@ -301,21 +301,83 @@ def test_install_path_limit_follows_deepest_bundled_file(tmp_path: Path) -> None
 # --- skrót na pulpicie (w odizolowanym katalogu) -------------------------------------------------
 
 
-def run_shortcut(*args: str) -> subprocess.CompletedProcess[str]:
-    command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
+def run_shortcut(*args: str, shell: str = "powershell") -> subprocess.CompletedProcess[str]:
+    command = [shell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]
     return subprocess.run(
         [*command, str(SHORTCUT_SCRIPT), *args], capture_output=True, text=True, check=False
     )
 
 
+# Odczyt skrótu przez IShellLinkW (Unicode), niezależnie od testowanego skryptu. Obiekt COM
+# WScript.Shell czyta i zapisuje przez ANSI, więc na maszynie z inną stroną kodową (np. 1252)
+# zamieniałby polskie litery w ścieżce na ich najbliższe odpowiedniki.
+READ_SHORTCUT_SCRIPT = r"""
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+namespace TestSkrot {
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+    internal class CoLink { }
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown),
+     Guid("000214F9-0000-0000-C000-000000000046")]
+    internal interface ILink {
+        void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder f,
+            int c, IntPtr d, uint fl);
+        void GetIDList(out IntPtr p);
+        void SetIDList(IntPtr p);
+        void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder n, int c);
+        void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string n);
+        void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder d, int c);
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string d);
+        void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder a, int c);
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string a);
+        void GetHotkey(out short h);
+        void SetHotkey(short h);
+        void GetShowCmd(out int s);
+        void SetShowCmd(int s);
+        void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder i,
+            int c, out int x);
+        void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string i, int x);
+        void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string p, uint r);
+        void Resolve(IntPtr h, uint f);
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string f);
+    }
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown),
+     Guid("0000010B-0000-0000-C000-000000000046")]
+    internal interface IFile {
+        void GetClassID(out Guid g);
+        [PreserveSig] int IsDirty();
+        void Load([MarshalAs(UnmanagedType.LPWStr)] string f, uint m);
+        void Save([MarshalAs(UnmanagedType.LPWStr)] string f,
+            [MarshalAs(UnmanagedType.Bool)] bool r);
+        void SaveCompleted([MarshalAs(UnmanagedType.LPWStr)] string f);
+        void GetCurFile([MarshalAs(UnmanagedType.LPWStr)] out string f);
+    }
+    public static class Reader {
+        public static string[] Read(string link) {
+            ILink l = (ILink)new CoLink();
+            ((IFile)l).Load(link, 0);
+            StringBuilder t = new StringBuilder(32768), w = new StringBuilder(32768);
+            StringBuilder i = new StringBuilder(32768);
+            int index;
+            l.GetPath(t, t.Capacity, IntPtr.Zero, 4);
+            l.GetWorkingDirectory(w, w.Capacity);
+            l.GetIconLocation(i, i.Capacity, out index);
+            return new string[] { t.ToString(), w.ToString(), i.ToString() + "," + index };
+        }
+    }
+}
+'@
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$r = [TestSkrot.Reader]::Read($env:LINK)
+@{t = $r[0]; w = $r[1]; i = $r[2]} | ConvertTo-Json
+"""
+
+
 def read_shortcut(link: Path) -> dict[str, str]:
-    script = (
-        "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:LINK);"
-        "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
-        "@{t=$s.TargetPath;w=$s.WorkingDirectory;i=$s.IconLocation} | ConvertTo-Json"
-    )
     output = subprocess.run(
-        ["powershell", "-NoProfile", "-Command", script],
+        ["powershell", "-NoProfile", "-Command", READ_SHORTCUT_SCRIPT],
         capture_output=True,
         check=True,
         env=dict(os.environ, LINK=str(link)),
@@ -348,6 +410,44 @@ def test_shortcut_script_creates_link_without_touching_others(tmp_path: Path) ->
     assert refused.returncode == 2 and Path(read_shortcut(link)["t"]) == exe
     forced = run_shortcut("-Target", str(elsewhere), "-Destination", str(desktop), "-Force")
     assert forced.returncode == 0 and Path(read_shortcut(link)["t"]) == elsewhere
+
+
+# Katalog z nazwami spoza każdej zachodniej strony kodowej ANSI (cyrylica, CJK, polskie litery):
+# skrót musi zachować ścieżkę dokładnie, niezależnie od ustawień systemu.
+UNICODE_FOLDER = "Программа 日本 zażółć gęślą jaźń"
+
+
+def shortcut_round_trip(tmp_path: Path, shell: str) -> None:
+    program = tmp_path / UNICODE_FOLDER / APP_NAME
+    program.mkdir(parents=True)
+    exe = program / APP_EXE_NAME
+    exe.write_bytes(b"MZ")
+    desktop = tmp_path / "Pulpit"
+    desktop.mkdir()
+    result = run_shortcut("-Target", str(exe), "-Destination", str(desktop), shell=shell)
+    assert result.returncode == 0, result.stderr
+    info = read_shortcut(desktop / f"{APP_NAME} (Public).lnk")
+    assert Path(info["t"]) == exe and Path(info["w"]) == program
+    assert info["i"] == f"{exe},0"
+    again = run_shortcut("-Target", str(exe), "-Destination", str(desktop), shell=shell)
+    assert again.returncode == 0  # ten sam program, także ze znakami spoza ANSI
+    elsewhere = program / "inny.exe"
+    elsewhere.write_bytes(b"MZ")
+    refused = run_shortcut("-Target", str(elsewhere), "-Destination", str(desktop), shell=shell)
+    assert refused.returncode == 2
+
+
+@windows_only
+def test_shortcut_script_keeps_characters_outside_ansi_code_page(tmp_path: Path) -> None:
+    shortcut_round_trip(tmp_path, "powershell")  # Windows PowerShell 5.1
+
+
+@windows_only
+@pytest.mark.skipif(
+    shutil.which("pwsh") is None, reason="PowerShell 7 (pwsh) nie jest zainstalowany"
+)
+def test_shortcut_script_works_in_powershell_7(tmp_path: Path) -> None:
+    shortcut_round_trip(tmp_path, "pwsh")
 
 
 @windows_only
